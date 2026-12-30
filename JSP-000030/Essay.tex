@@ -1,0 +1,64 @@
+\input{../Theme.tex}
+\heading{Where the average breaks}{Elliott--Halberstam}{JSP-000030}{https://mathdb.com/p/o35ecbb5c02b}{316120}
+Consider the primes up to 100 and the modulus 63. Two coprime residue classes give the lists
+\[
+ 1,64\qquad\text{and}\qquad 2,65.
+\]
+The first has no primes. The second contains one. Both are supposed to be compared to the same average $25/\varphi(63)=25/36$. No common reference value could be within less than one half of both counts.
+
+\fig{
+\draw[->,muted] (-.3,0)--(11.3,0);
+\foreach \k in {0,20,40,60,80,100}{\draw[muted] (.106*\k,0)--++(0,-.1) node[below]{\k};}
+\foreach \x/\y/\c in {1/1/rust,2/2/ink,64/1/rust,65/2/rust}{
+\fill[\c] (.106*\x,\y) circle (3.3pt);\node[above] at (.106*\x,\y+.04){$\x$};}
+\draw[->,accent] (.33,1)--(6.5,1) node[midway,above] {$+63$};
+\draw[->,accent] (.44,2)--(6.61,2) node[midway,above] {$+63$};
+\draw[dashed,muted] (10.6,0)--(10.6,2.58);
+\node at (8.55,1.56){next step};
+\node at (8.55,1.1){exceeds 100};}
+{Both rows are reduced classes. The single dark dot suffices for a lower bound.}
+
+Write $\pi(x;q,a)$ for the count in residue class $a$ and define
+\[
+ E(x;q)=\max_{(a,q)=1}\left|\pi(x;q,a)-\pi(x)/\varphi(q)\right|.
+\]
+Elliott--Halberstam asks that $\sum_{q\le x^\theta}E(x;q)$ be bounded by $C_{\theta,A}x/(\log x)^A$ for every fixed $\theta<1$ and $A>0$.
+
+\boxx{Why stop just short of one? The two-row observation works simultaneously for a positive fraction of all moduli near the endpoint.}
+\nextpageexp{A lower bound with no prime estimates}
+Take any odd integer $q$ with $x/2<q\le x$, for $x\ge6$. Both 1 and 2 are reduced residues. In class 1 the only candidates are 1 and possibly $1+q$ because $1+2q>x$. The second is even and greater than 2. In class 2 the candidate 2 is always prime. Thus
+\[
+ \pi(x;q,1)=0,\qquad \pi(x;q,2)\ge1.
+\]
+For any reference $c$, the difference of the counts is at most the sum of their distances to $c$. This proves $E(x;q)\ge1/2$ even without knowing $\pi(x)$.
+
+\sub{Sum the block}
+An interval of length $x/2$ contains at least $x/4-1$ odd integers. Consequently
+\[
+ \sum_{q\le x}E(x;q)\ \ge\ \frac{x}{8}-\frac12 .
+\]
+Dividing by $x$ proves that no bound of the required form with any fixed $A>0$ can hold for $\theta=1$. This elementary obstruction is weaker than known obstructions at shorter ranges but gives a transparent reason to exclude the endpoint.
+
+\boxx{\textbf{Check the maximum.} We did not choose a different reference for each class. We kept a single reference for a given modulus. The worse class may depend on that modulus. Averaging signed errors first would discard this information.}
+\nextpageexp{The endpoint moves away}
+For fixed $\theta<1$, the cutoff $x^\theta$ falls below half of $x$ once
+\[
+ x>2^{1/(1-\theta)}.
+\]
+Indeed $x^\theta/x=x^{-(1-\theta)}$. At $\theta=0.99$ the transition scale is $2^{100}$. A large finite experiment with that exponent may still include a portion of our obstructing block.
+
+\begin{center}
+\begin{tabular}{lll}\toprule
+fixed exponent & transition & what disappears\\\midrule
+$1/2$ & $4$ & the tested odd block\\
+$9/10$ & $1024$ & the same block\\
+$99/100$ & $2^{100}$ & the same block\\\bottomrule
+\end{tabular}
+\end{center}
+The disappearance of this obstruction supplies no small upper bound. For moduli that remain, there are many more candidates per class. One must control the largest absolute error and then its sum uniformly in $x$.
+
+\boxx{\textbf{Lab.} Select $x$ and a cutoff exponent. For every retained odd modulus above $x/2$, compare the actual maximum over all reduced classes with the two-class guarantee. Try a cutoff that leaves no such moduli. A zero subtotal is silent about all smaller moduli.}
+
+The stronger work of Friedlander and Granville treats limits of equidistribution much farther below $x$. It is separate from this elementary proof and from the conjectured range of fixed exponents.
+
+\credits{Average}{P. D. T. A. Elliott and H. Halberstam, \emph{A conjecture in prime number theory}. J. Friedlander and A. Granville, \href{https://doi.org/10.2307/1971450}{\emph{Limitations to the equi-distribution of primes I}} (1989).}

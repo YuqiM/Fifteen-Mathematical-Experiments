@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two rows gone</title>
+<style>*{box-sizing:border-box}body{background:#f7f6ef;color:#162e43;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:800px;padding:clamp(18px,5vw,56px)}h1{font:normal clamp(2.3rem,5vw,3.7rem)/1.04 Georgia,serif;margin:24px 0}header{font-size:13px;letter-spacing:.09em;color:#00655f;border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+label{display:block;color:#08564f;font-weight:600;margin-top:22px}output{float:right;color:#974320;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00655f}
+section{border-left:4px solid #00746a;background:#e4efeb;padding:18px 20px;margin:28px 0 15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0 0 6px}section p{margin:0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th{background:#19374a;color:white}td,th{padding:9px 12px;white-space:nowrap}tr:nth-child(even){background:#e8edea}div{overflow:auto}footer{font-size:13px;margin-top:30px;color:#40576a}a{color:#00655f}</style>
+<main><header>JSP-000013 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</header><h1>Two rows gone</h1><p>Choose two erased rows. The decoder sees only the six survivors. Use a different second index if both are the same.</p><label>First erased row <output>3</output><input type="range" min="1" max="8" value="3"></label><label>Second erased row <output>6</output><input type="range" min="1" max="8" value="6"></label>
+<section aria-live="polite"><h2 id="result"></h2><p id="note"></p></section><div><table id="readings"></table></div>
+<footer><a href="Essay.pdf">Read the argument</a> &nbsp; · &nbsp; <a href="https://mathdb.com/p/ma383ea85eb7">MathDB problem</a><p>Yuqi Meng directed publication. ChatGPT generated the experiment. Version 1.0.0 · Exposition only.</p></footer></main>
+<script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const fmt=x=>Number(x.toPrecision(8)).toString()
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true}
+
+function run(a,b){
+if(a===b)return ['Select two different rows','Both controls point at row '+a+'.',['Row'],[],null]
+let H=[[1]];while(H.length<8)H=H.map(r=>r.concat(r)).concat(H.map(r=>r.concat(r.map(t=>-t))))
+let A=H.filter((r,i)=>i+1!==a&&i+1!==b)
+const B=range(0,7).map(i=>range(0,7).map(j=>8*Number(i===j)-A.reduce((s,r)=>s+r[i]*r[j],0)))
+const j=B[0].indexOf(0)
+const u=B[0].map((t,k)=>(t+B[j][k])/2),v=B[0].map((t,k)=>(t-B[j][k])/2)
+const C=[...A,u,v],good=C.every((r,i)=>r.every(t=>Math.abs(t)===1)&&C.every((s,j)=>r.reduce((z,w,k)=>z+w*s[k],0)===(i===j?8:0)))
+return [good?'All 64 Gram entries pass':'Check failed','Reference columns 1 and '+(j+1)+'. Rows U and V are the reconstructed pair.',['Row','Signs'],C.map((r,i)=>[i<6?'Kept '+(i+1):i===6?'U':'V',r.map(x=>x===1?'+':'−').join(' ')]),good]
+}
+</script>
+<script>
+const controls=[...document.querySelectorAll('input')],outputs=[...document.querySelectorAll('output')],get=id=>document.getElementById(id)
+function refresh(){
+const [title,explain,headers,rows]=run(+controls[0].value,controls[1]?+controls[1].value:0)
+outputs.forEach((e,i)=>e.value=controls[i].value)
+get('result').textContent=title;get('note').textContent=explain
+get('readings').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+controls.forEach(c=>c.oninput=refresh);refresh()
+</script></html>

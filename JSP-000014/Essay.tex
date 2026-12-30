@@ -1,0 +1,48 @@
+\input{../Theme.tex}
+\heading{Who can turn the square?}{Inverse Galois problem}{JSP-000014}{https://mathdb.com/p/j2db76c50884}{315889}
+Four roots give $24$ possible permutations. Which permutations respect every rational polynomial relation among the roots? That smaller set is the Galois group of the splitting field acting on the roots.
+
+For $x^4-2$, let $\alpha=\sqrt[4]2>0$. Label the roots $\alpha i^j$ for $j=0,1,2,3$. Multiplication of the labels by complex phases places them on a square.
+
+\fig{
+\foreach \j in {0,...,3}{\coordinate (a\j) at (90*\j:1.48);\fill[accent] (a\j) circle (3pt);\node at (90*\j:1.92){$\j$};}
+\draw[accent] (a0)--(a1)--(a2)--(a3)--cycle;
+\draw[->,rust] (10:1.13) arc (10:83:1.13);
+\begin{scope}[shift={(7.4,0)}]
+\foreach \j in {1,...,4}{\coordinate (b\j) at (72*\j:1.48);\fill[accent] (b\j) circle (3pt);\node at (72*\j:1.89){$\j$};}
+\foreach \i/\j in {1/2,2/4,4/3,3/1}{\draw[->,rust,shorten >=4pt,shorten <=4pt] (b\i)--(b\j);}
+\draw[muted] (1.48,0) circle (2.6pt);\node[right] at (1.6,0){$1$ fixed};
+\end{scope}
+}{Left, add one to the exponent modulo four. Right, double the exponent of a nontrivial fifth root modulo five.}
+
+Our second quartic is $x^4+x^3+x^2+x+1$. Its roots are the nontrivial fifth roots $\zeta^j$, $j=1,2,3,4$. This time the four-cycle visits the roots in the order $1,2,4,3$ of their exponents.
+
+\boxx{Both groups act transitively and contain a four-cycle. Why does one contain four more operations than the other? Count field degrees before trusting the drawing.}
+\nextpageexp{Account for every automorphism}
+The polynomial $x^4-2$ is Eisenstein at 2, so $[\Q(\alpha):\Q]=4$. This field lies inside $\R$, hence adjoining $i$ doubles the degree. Conversely the splitting field contains both $\alpha$ and $i$ because the ratio of two adjacent roots is $i$. Its degree is eight.
+
+Every automorphism has to send $\alpha$ to $i^a\alpha$ and $i$ to $i^\epsilon$ for $\epsilon=\pm1$. It therefore acts on the exponent by
+\[
+ j\longmapsto a+\epsilon j\pmod4.
+\]
+These eight possibilities are distinct. A splitting field in characteristic zero has exactly its degree many automorphisms. Hence every possibility occurs. In particular $r(j)=1+j$ and $s(j)=-j$ generate the order-eight dihedral group, with $srs=r^{-1}$.
+
+\sub{Compare the fifth roots}
+Replacing $x$ by $x+1$ in the second quartic gives
+\[
+ x^4+5x^3+10x^2+10x+5,
+\]
+Eisenstein at 5. Here $\Q(\zeta)$ already contains every root, and its degree is four. Each automorphism is determined by $\zeta\mapsto\zeta^a$ with $a\in\{1,2,3,4\}$. The four choices occur, and composition multiplies exponents. Since $2^2\equiv-1\pmod5$, the class of two has order four. The group is cyclic.
+
+\boxx{The different counts arise at the field generation step. In one quartic we need an extra square root of $-1$. In the other a single root gives every other one by powering.}
+\nextpageexp{Turn the question around}
+A useful control is to ask what complex conjugation does in each group. In the first case it fixes the two real roots and reverses the rotation. In the second it is exponent multiplication by $-1$, the square of the generator. It commutes with every operation and fixes no root.
+
+\boxx{\textbf{Lab.} Select an operation in either group. Read off its image list, repeat it until the labels return, and compare the number of fixed roots. Find an order-two element with exactly two fixed roots. Only the first group supplies one.}
+
+Starting from a polynomial and computing the group is the forward problem. The inverse problem supplies the group first. For a prescribed cyclic group of order four or a square symmetry group, these calculations are existence certificates over $\Q$. They even control the permutation action. The general question asks for every finite group and does not prescribe a root diagram or a polynomial degree.
+
+\sub{One further family}
+For an odd prime $p$, the same shift and Eisenstein argument applies to $1+x+\cdots+x^{p-1}$. A single primitive root generates its splitting field, so the Galois group is $(\Z/p\Z)^\times$, cyclic of order $p-1$. This extends one construction while keeping its abelian limitation.
+
+\credits{Square}{I. Stewart, \emph{Galois Theory}, on splitting fields and cyclotomic extensions. The MathDB references discuss the wider realization problem.}

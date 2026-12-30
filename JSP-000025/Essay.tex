@@ -1,0 +1,51 @@
+\input{../Theme.tex}
+\heading{The price of more roots}{Lehmer and Mahler measure}{JSP-000025}{https://mathdb.com/p/t9008ea992b3}{315901}
+A proposed attack on a uniform gap begins with a tempting picture. Put all the roots just outside the unit circle and move them steadily inward. Can we get within any prescribed distance of measure one without reaching it?
+
+For a nonzero polynomial $P(x)=a\prod_j(x-\alpha_j)$ its Mahler measure is
+\[
+ M(P)=|a|\prod_j\max(1,|\alpha_j|).
+\]
+A monic polynomial's largest root modulus is its house. The house sees one radius. The measure charges for every excursion outside the disk, with multiplicity.
+
+\fig{
+\foreach \x/\n in {0/3,4.1/8,8.2/24}{
+\draw[muted] (\x,0) circle (1.2);
+\pgfmathsetmacro{\radius}{1.2*pow(2,1/\n)}
+\draw[accent!40,dashed] (\x,0) circle (\radius);
+\foreach \i in {1,...,\n}{\fill[rust] (\x,0) ++(360*\i/\n:\radius) circle (1.95pt);}
+\node at (\x,-1.96){$d=\n$};}
+}{The roots of $x^d-2$ approach the unit circle. Their joint price stays fixed.}
+
+For $P_d=x^d-2$ each of its $d$ roots has modulus $2^{1/d}$. Hence
+\[
+ \max_j|\alpha_j|\to1,\qquad \log M(P_d)=d\,\frac{\log2}{d}=\log2.
+\]
+Eisenstein at 2 proves irreducibility, so the distinction already occurs for minimal polynomials of algebraic integers.
+\boxx{The individual distances shrink, yet their logarithms have a constant sum. What if we applied the same construction to a polynomial with much smaller measure?}
+\nextpageexp{A substitution that never lowers the price}
+Take any positive integer $k$ and substitute $x^k$ into $P$. For each nonzero root $\alpha$, the equation $x^k=\alpha$ contributes $k$ roots of modulus $|\alpha|^{1/k}$. Their combined factor is
+\[
+ \max(1,|\alpha|^{1/k})^k=\max(1,|\alpha|).
+\]
+A zero root contributes $k$ zeros with factor one. The leading coefficient stays unchanged. Multiplication over the original list, with multiplicity, proves $M(P(x^k))=M(P)$.
+
+\sub{Remove the easy obstruction}
+If an integer polynomial has $1<M(P)<2$, then its leading coefficient has absolute value one. Remove powers of $x$ and change the overall sign if necessary. The absolute constant term of the remaining monic polynomial is the product of all root moduli. It is a positive integer at most $M(P)$, so it too is one.
+
+Consider $Q=x^2-x-1$. Its roots are $\phi=(1+\sqrt5)/2$ and $-1/\phi$. The substitutions $Q(x^k)$ now have unit constant term in absolute value, and half their roots lie inside the unit circle. The measure is still $\phi$ for every $k$.
+
+\boxx{\textbf{Lab.} Switch from $x^k-2$ to $x^{2k}-x^k-1$. Double $k$. Compare the largest radius, the number of charged roots and the total log measure. The root picture alone cannot exhibit a shrinking gap.}
+\nextpageexp{A genuine gap at bounded degree}
+Fix a positive degree limit $D$. Suppose $P$ is an integer polynomial of degree $d\le D$ with $M(P)\le2$. In the coefficient of $x^{d-j}$, each summand is a signed product of $a$ and $j$ roots. Its absolute value is bounded by $M(P)$. There are $\binom dj$ terms. Consequently
+\[
+ |[x^{d-j}]P|\ \le\ 2\binom dj .
+\]
+All coefficients lie in a finite integer box. The union of the boxes over $d\le D$ is finite, so among measures strictly greater than one and at most two there is a minimum. This list contains two, from $x-2$. It gives a positive gap for the chosen $D$.
+
+\sub{Where uniformity fails to follow}
+The coefficient boxes grow with $D$. Their minima could drift toward one. To refute the general conjecture one would need unbounded degrees with measures strictly above one and tending to it. The preceding substitutions have unbounded degrees but constant measures. Passing to irreducible factors is a separate question because substitution need not preserve irreducibility.
+
+\boxx{Kronecker's theorem describes the boundary at measure one for monic integer polynomials after removing zero roots. A description of the boundary does not give a uniform distance to the next value.}
+
+\credits{Roots}{D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Annals of Mathematics 34 (1933). See the MathDB references for Kronecker's theorem and partial lower bounds.}

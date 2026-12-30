@@ -1,0 +1,35 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,graphicx}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[margin=0.94in,top=.96in,bottom=.95in,headheight=18pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{rust}{HTML}{AF4427}
+\definecolor{accent}{HTML}{00665F}
+\definecolor{muted}{HTML}{466175}
+\color{ink}\raggedbottom\pagestyle{fancy}\fancyhf{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\linespread{1.09}\setlength{\emergencystretch}{1.8em}
+\newcommand{\heading}[5]{
+\hypersetup{pdftitle={#1},pdfauthor={Yuqi Meng project with ChatGPT}}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries #2}
+\fancyhead[R]{\sffamily\small #3\quad / \quad EXPOSITION}
+\fancyfoot[L]{\sffamily\small Yuqi Meng\quad / \quad AI-assisted\quad / \quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 3}
+\def\refm{\href{#4}{MathDB \##5}}
+\def\baseurl{https://github.com/YuqiM/Fifteen-Mathematical-Experiments/tree/v1.0.0/#3}
+\begin{document}
+{\sffamily\color{accent}\bfseries MATHEMATICAL EXPERIMENTS\quad / \quad \refm}\par
+{\fontsize{24}{28}\selectfont\bfseries #1}\par\smallskip}
+\newcommand{\nextpageexp}[1]{\clearpage{\color{accent}\sffamily\bfseries WORKED ARGUMENT}\par{\LARGE\bfseries #1}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\color{accent}\large\bfseries #1}\par}
+\newcommand{\boxx}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{11pt}\colorbox{accent!7}{\parbox{\dimexpr\linewidth-22pt\relax}{#1}}\endgroup\par}
+\newcommand{\fig}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\begin{tikzpicture}[>=Stealth,scale=1.10,every node/.style={font=\sffamily\small,text=ink},line width=.9pt]#1\end{tikzpicture}\par\smallskip{\sffamily\small\color{muted}#2}\end{minipage}\par\smallskip}
+\newcommand{\credits}[2]{\vfill\hrule\medskip\begingroup\small\raggedright
+\textbf{Sources.} \refm\ links the formulation and previous contributions. #2\par
+\textbf{Reproduce.} \href{\baseurl}{Edition folder} with offline lab, PDF and source. The \href{https://github.com/YuqiM/Fifteen-Mathematical-Experiments/blob/v1.0.0/Lesson.lean}{Lean exercises} in namespace \texttt{#1} check selected steps only.\par
+\textbf{Credit.} Yuqi Meng initiated and directed publication. ChatGPT produced the exposition, examples, figures, code and checks. No claim to a full solution or formalization is made.\par\endgroup\end{document}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}\newcommand{\G}{\mathbb G}
+

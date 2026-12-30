@@ -1,0 +1,29 @@
+name: Check the fifteen experiments
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain via elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check PDFs and labs
+        run: sha256sum -c SHA256SUMS
+      - name: Fetch Mathlib cache
+        run: lake exe cache get $(awk '/^import Mathlib[.]/{print $2}' *.lean | sort -u)
+      - name: Prepare symbolic checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/math"
+          "$RUNNER_TEMP/math/bin/pip" install sympy==1.14.0
+          echo "$RUNNER_TEMP/math/bin" >> "$GITHUB_PATH"
+      - name: Check lab regeneration
+        run: |
+          python3 make_labs.py
+          git diff --exit-code -- 'JSP-*/Lab.html' test.cjs
+      - name: Build and audit proofs and run the lab tests
+        run: bash verify.sh

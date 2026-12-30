@@ -1,0 +1,167 @@
+[
+  {
+    "n": 1043,
+    "mid": 355259,
+    "url": "https://mathdb.com/p/z74eb26a261b",
+    "count": 19,
+    "title": "Finite layers, infinite tower",
+    "topic": "Tate--Shafarevich finiteness",
+    "summary": "Which extra measurement turns a finite list at each level into a finite group? A ladder of fractions and a group of squarefree orders isolate two distinct ways that finite torsion tests can fail.",
+    "section": "Torsion",
+    "id": "JSP-001043"
+  },
+  {
+    "n": 1045,
+    "mid": 316098,
+    "url": "https://mathdb.com/p/jcdc618e50da",
+    "count": 18,
+    "title": "Two circles in a torus",
+    "topic": "Zilber--Pink",
+    "summary": "There are infinitely many atypical points on a surface in the three-dimensional torus. Exactly two curves account for all of them. The example makes maximality visible.",
+    "section": "Torus",
+    "id": "JSP-001045"
+  },
+  {
+    "n": 1049,
+    "mid": 332964,
+    "url": "https://mathdb.com/p/p7888c099ded",
+    "count": 4,
+    "title": "Four points and a stopping rule",
+    "topic": "Algorithmic Mordell",
+    "summary": "Determine every rational point of the smooth completion of y² = x⁸ + 1. A descent supplies the stop signal and a second chart recovers two points that no affine search will print.",
+    "section": "Descent",
+    "id": "JSP-001049"
+  },
+  {
+    "n": 1029,
+    "mid": 395886,
+    "url": "https://mathdb.com/p/rd0a63742148",
+    "count": 4,
+    "title": "A point opens into a line",
+    "topic": "Bombieri--Lang",
+    "summary": "Blow up one rational point on a product of curves. The new surface has infinitely many rational points but their closure can be written down exactly.",
+    "section": "Blowup",
+    "id": "JSP-001029"
+  },
+  {
+    "n": 1048,
+    "mid": 332879,
+    "url": "https://mathdb.com/p/m0e48b2f803f",
+    "count": 15,
+    "title": "The symmetry that disappears",
+    "topic": "Mumford--Tate",
+    "summary": "What part of an algebraic group survives a finite field extension? A diagonal matrix and a swap make the role of the identity component concrete.",
+    "section": "Components",
+    "id": "JSP-001048"
+  },
+  {
+    "n": 1047,
+    "mid": 370916,
+    "url": "https://mathdb.com/p/u360e46bfca6",
+    "count": 2,
+    "title": "A graph changes its coefficients",
+    "topic": "Absolute Hodge classes",
+    "summary": "Change a coefficient of a graph by a field automorphism. Three integer measurements recover the transported class and explain why both comparison maps matter.",
+    "section": "Graph",
+    "id": "JSP-001047"
+  },
+  {
+    "n": 1027,
+    "mid": 394012,
+    "url": "https://mathdb.com/p/eb0c54a24dfa",
+    "count": 4,
+    "title": "Which side pays the toll?",
+    "topic": "Termination of flips",
+    "summary": "Two resolutions of a rank-one matrix cone exchange a line. Track one plane through the exchange and compute the sign that prevents an immediate return.",
+    "section": "Flip",
+    "id": "JSP-001027"
+  },
+  {
+    "n": 1037,
+    "mid": 405787,
+    "url": "https://mathdb.com/p/kc8debc7c193",
+    "count": 7,
+    "title": "Mass along a moving sphere",
+    "topic": "Spacetime Penrose inequality",
+    "summary": "Which terms of the second fundamental form survive the mass derivative? A spherical calculation proves a sharp bound on an untrapped exterior with explicit hypotheses.",
+    "section": "Mass",
+    "id": "JSP-001037"
+  },
+  {
+    "n": 37,
+    "mid": 315779,
+    "url": "https://mathdb.com/p/l6f01d8a0ee4",
+    "count": 5,
+    "title": "The quadratic exit",
+    "topic": "Plane Jacobian conjecture",
+    "summary": "If either coordinate of a plane Keller map has degree at most two, a single shear suffices to straighten it after affine changes. Compare that reduction with a collision in dimension three.",
+    "section": "Plane",
+    "id": "JSP-000037"
+  },
+  {
+    "n": 13,
+    "mid": 315867,
+    "url": "https://mathdb.com/p/ma383ea85eb7",
+    "count": 1,
+    "title": "Two rows gone",
+    "topic": "Hadamard conjecture",
+    "summary": "A rectangular sign matrix has two missing rows. Recover both from column correlations and prove that this works for every orthogonal array of the required size.",
+    "section": "Rows",
+    "id": "JSP-000013"
+  },
+  {
+    "n": 14,
+    "mid": 315889,
+    "url": "https://mathdb.com/p/j2db76c50884",
+    "count": 0,
+    "title": "Who can turn the square?",
+    "topic": "Inverse Galois problem",
+    "summary": "Two quartics each have four roots. A square of radical roots admits eight symmetries over the rationals, but four nontrivial fifth roots of unity admit only four.",
+    "section": "Square",
+    "id": "JSP-000014"
+  },
+  {
+    "n": 16,
+    "mid": 316099,
+    "url": "https://mathdb.com/p/ydf1407e2beb",
+    "count": 1,
+    "title": "Two stubborn clocks",
+    "topic": "Littlewood conjecture",
+    "summary": "Two badly approximable numbers can still have synchronized returns. An explicit sequence produces an inverse-linear bound for their Littlewood product.",
+    "section": "Clocks",
+    "id": "JSP-000016"
+  },
+  {
+    "n": 25,
+    "mid": 315901,
+    "url": "https://mathdb.com/p/t9008ea992b3",
+    "count": 1,
+    "title": "The price of more roots",
+    "topic": "Lehmer and Mahler measure",
+    "summary": "Every root in a family approaches the unit circle in modulus, yet the Mahler measure stays exactly two. A coefficient bound explains why the degree matters.",
+    "section": "Roots",
+    "id": "JSP-000025"
+  },
+  {
+    "n": 28,
+    "mid": 406223,
+    "url": "https://mathdb.com/p/ua0992089e9c",
+    "count": 0,
+    "title": "Every fifth input",
+    "topic": "Bateman--Horn",
+    "summary": "What changes when a quadratic is sampled only on multiples of five? A single local factor predicts the redistribution among five classes, including one exceptional prime.",
+    "section": "Residues",
+    "id": "JSP-000028"
+  },
+  {
+    "n": 30,
+    "mid": 316120,
+    "url": "https://mathdb.com/p/o35ecbb5c02b",
+    "count": 0,
+    "title": "Where the average breaks",
+    "topic": "Elliott--Halberstam",
+    "summary": "Two reduced classes force a large error for a whole block of moduli. An elementary endpoint obstruction shows why the order of quantifiers matters.",
+    "section": "Average",
+    "id": "JSP-000030"
+  }
+]

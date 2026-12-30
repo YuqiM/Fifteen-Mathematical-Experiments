@@ -1,0 +1,61 @@
+\input{../Theme.tex}
+\heading{Two circles in a torus}{Zilber--Pink}{JSP-001045}{https://mathdb.com/p/jcdc618e50da}{316098}
+Inside the complex torus $X=(\C^\times)^3$, take the surface
+\[
+ V=\{(x,y,z):x+y=\sqrt2\}.
+\]
+The last coordinate is free. Look for points whose three coordinates are roots of unity. Two of the coordinates must then lie on the unit circle, with their vector sum fixed. Draw the second circle by reflecting the first around the midpoint of that sum.
+
+\fig{
+\begin{scope}[scale=1.85]
+\draw[muted!60,->] (-1.22,0)--(2.7,0);
+\draw[accent] (0,0) circle (1);\draw[rust] (1.4142,0) circle (1);
+\foreach \y in {-.7071,.7071}{\fill[ink] (.7071,\y) circle (1.7pt);\draw[dashed] (0,0)--(.7071,\y)--(1.4142,0);}
+\node[below] at (0,0){$0$};\node[below] at (1.4142,0){$\sqrt 2$};\node[above] at (.707,.72){$u$};\node[below] at (.707,-.72){$\bar u$};\end{scope}
+\foreach \y/\a/\b in {.98/u/\bar u,-.98/\bar u/u}{\draw[accent,thick] (6.2,\y)--(10,\y);\foreach \x in {6.55,7.2,8.5,9,9.65}{\fill[rust] (\x,\y) circle (2pt);}\node[above] at (8.1,\y){$(\a,\b,z)$};}
+}{Two intersection points give two possible ordered pairs. At right, each stroke represents a full copy of the multiplicative group.}
+
+Put $u=(1+i)/\sqrt2$. Subtracting $|x|^2=1$ and $|\sqrt2-x|^2=1$ gives $\Re x=1/\sqrt2$. Hence the only ordered pairs are $(u,\bar u)$ and $(\bar u,u)$. Both work since $u^8=1$.
+
+Every root of unity in the third slot supplies another torsion point. Each point by itself is a special subvariety of dimension zero. Its expected intersection dimension with $V$ is $2+0-3=-1$. It is atypical.
+
+\boxx{The count of atypical points is infinite. Zilber--Pink asks for the count of \emph{maximal} atypical subvarieties. Can a larger exceptional set contain each of these points?}
+\nextpageexp{Classifying every possible witness}
+In a torus, a special subvariety is a torsion translate of a connected subtorus. An irreducible component $W$ of $V\cap T$ is atypical if
+\[
+ \dim W>\dim V+\dim T-\dim X=\dim T-1.
+\]
+Since $W\subseteq T$, the only possibility is $\dim W=\dim T$. A proper closed subset of the irreducible variety $T$ has smaller dimension. Consequently $W=T$. Here the entire question reduces to finding special subvarieties contained in $V$.
+
+\sub{No hidden slope}
+Parametrize a positive-dimensional special $T$ by $t\in(\C^\times)^d$. Its first two coordinates are $a t^v$ and $b t^w$, where $a,b$ are roots of unity and $v,w\in\Z^d$. Containment would imply the Laurent identity
+\[
+ a t^v+b t^w-\sqrt2=0.
+\]
+Distinct Laurent monomials are linearly independent. Multiply by a sufficiently large monomial to see an ordinary polynomial identity. If just one exponent is nonzero its term cannot disappear. If both are nonzero the constant term cannot disappear, even if $v=w$. Thus $v=w=0$.
+
+\sub{The maximal list}
+Both coordinates are constant, and the circle calculation fixes their values. The only positive-dimensional possibilities are
+\[
+ \{(u,\bar u,z):z\ne0\},\qquad
+ \{(\bar u,u,z):z\ne0\}.
+\]
+Each is special and contained in $V$. Neither contains the other. Every special point lies on one of them, so the maximal count is exactly two.
+\nextpageexp{Make the count move}
+Replace $\sqrt2$ by a real number $c$ with $0<c\le2$. The Laurent argument is unchanged. For a possible first coordinate the same subtraction now gives $\Re x=c/2$. Write $x=e^{i\theta}$ with $0\le\theta<\pi/2$ and $y=e^{-i\theta}$, or reverse them. Hence
+\[
+ \#\text{ maximal atypical pieces}=
+ \begin{cases}
+ 1 & c=2,\\
+ 2 & 0<c<2,\ \theta/\pi\in\Q,\\
+ 0 & 0<c<2,\ \theta/\pi\notin\Q.
+ \end{cases}
+\]
+A particularly instructive choice is $c=3/2$. The circles still intersect twice. But a sum of roots of unity is an algebraic integer, and a rational algebraic integer must be an integer by the rational root theorem. Neither intersection produces torsion.
+
+\boxx{\textbf{Lab.} Compare $1$, $\sqrt2$, $3/2$ and $2$. The arithmetic decisions come from exact identities. A drawing cannot decide rationality of an angle.}
+
+\sub{How far the argument goes}
+An irreducible hypersurface in a torus always has the dimension shortcut above. Classifying its special subvarieties can be much harder. In higher codimension even the shortcut can fail. The proposed results and reductions on MathDB address much wider semiabelian and mixed Shimura settings. Here the third free coordinate makes maximality computable by hand.
+
+\credits{Torus}{E. Bombieri, D. Masser and U. Zannier, \href{https://doi.org/10.1155/S1073792899000628}{\emph{Intersecting a curve with algebraic subgroups}} (1999). Compare the line and optimality examples in the linked thread.}

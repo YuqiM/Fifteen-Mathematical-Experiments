@@ -1,0 +1,52 @@
+\input{../Theme.tex}
+\heading{Finite layers, infinite tower}{Tate--Shafarevich finiteness}{JSP-001043}{https://mathdb.com/p/z74eb26a261b}{355259}
+A collector owns a list of all objects killed by 2, another of all objects killed by 3, and so on. Every list has been checked and is finite. Can the collector put a final number on the whole collection?
+
+For an elliptic curve $E$ over a number field $K$, write
+\[
+ S=\ker\!\left(H^1(K,E)\longrightarrow\prod_v H^1(K_v,E)\right).
+\]
+A class records a torsor, a space on which $E$ acts like translations but with no chosen origin. In this kernel an origin can be found over every completion. A single $K$-point would trivialize the class globally.
+
+\fig{
+\foreach \k/\n/\x in {1/2/0,2/4/4.1,3/8/8.2}{
+\draw[muted!40] (\x,0) circle (1.22);
+\foreach \j in {1,...,\n}{\fill[accent] (\x,0) ++(90+360*\j/\n:1.22) circle (2.6pt);}
+\fill[rust] (\x,0) ++(90+360/\n:1.22) circle (3.3pt);
+\node at (\x,0) {$\Z/\n\Z$};
+\node at (\x,-1.65) {order $\n$};}
+\foreach \x in {1.58,5.68}{\draw[->,accent] (\x,0)--++(.94,0);}
+}{A fraction modulo one keeps its position as the grid doubles. Orange marks one new generator at each stage.}
+
+Two standard arithmetic inputs are that $S$ is torsion and that $S[m]=\{x:mx=0\}$ is finite for every positive integer $m$. The second assertion follows from finiteness of the $m$-Selmer group via the descent exact sequence. We use both as inputs.
+
+\boxx{\textbf{First experiment.} In $\Q/\Z$, collect just the fractions whose denominators are powers of two. Exactly how many are killed by 12? What changes if the denominator is allowed to be any positive integer?}
+\nextpageexp{Two ways for a search to keep growing}
+Write $m=2^e u$ with $u$ odd. A reduced dyadic fraction is killed by $m$ precisely when its denominator divides $2^e$. All such fractions fit on a single grid, so the answer is $2^e$. At $m=12$ this is four. In $\Q/\Z$ the full answer is twelve. Both infinite groups pass every finite-layer check.
+
+\sub{Could a bound at each prime suffice?}
+Consider instead $D=\bigoplus_p\Z/p\Z$ over all primes. An element has only finitely many nonzero coordinates. Multiplication by $m$ is invertible on the $p$-coordinate unless $p\mid m$, when it kills the whole coordinate. Thus
+\[
+ |D[m]|=\prod_{p\mid m}p.
+\]
+Here no prime supports a tower of order $p^2,p^3,\ldots$ at all. Yet new primes keep appearing. The dyadic ladder has one prime and unbounded depth. This example has depth one and unbounded prime support.
+
+\sub{One finite test that would finish the job}
+For any torsion group with finite layers, a uniform bound $B$ on element orders implies finiteness. Indeed every element is killed by $M=\operatorname{lcm}(1,\dots,B)$, so the group equals its finite layer at $M$. The converse follows from Lagrange's theorem. Equivalently one needs a finite set of possible prime divisors and a uniform bound on their exponents.
+
+\boxx{\textbf{Why a long plateau proves little.} For any finite list of tested indices choose a prime larger than them all. Adjoining a cyclic summand at that prime changes none of the tested layers. Even exact counts can miss an entire new direction.}
+\nextpageexp{What a high-order class forces}
+Suppose an element $x$ has order $N$. Pick $r<N$. Any two entries of $0,x,2x,\dots,rx$ differ by a nonzero multiple $dx$ up to sign with $1\le d\le r$. Divisibility gives
+\[
+ \operatorname{ord}(dx)=\frac{N}{\gcd(N,d)}\ \ge\ \frac{N}{r}.
+\]
+Indeed $kdx=0$ exactly when $N\mid kd$. After division by the gcd, the remaining factor of $d$ is coprime to the remaining modulus.
+
+Suppose a measurement places these entries into $r$ bins and any collision implies the difference has order at most $B$. The pigeonhole principle then forces $N\le rB$. For $N=60$ and $r=7$ the actual smallest difference order is 10, attained at $d=6$. Seven such bins with threshold nine are impossible.
+
+\sub{Where the arithmetic enters}
+The proposed proof for abelian varieties discussed on MathDB also pits a family of multiples against separation. Its estimates concern local information and a quantitative notion of closeness. Our bin assumption is a teaching device. We have no construction of such bins for $S$. The verified submission on the page concerns an external formal development and its bridge to elliptic curves.
+
+\boxx{\textbf{Lab.} Change $N$ and $r$ independently. Compare the exact smallest difference order with $N/r$. The bound is attained precisely when $r$ divides $N$.}
+
+\credits{Torsion}{J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, Ch.~X. See also the OpenAI manuscript and Eugene Sandugey's account of separation on the linked MathDB page.}

@@ -1,0 +1,57 @@
+\input{../Theme.tex}
+\heading{Two stubborn clocks}{Littlewood conjecture}{JSP-000016}{https://mathdb.com/p/ydf1407e2beb}{316099}
+For real $t$ let $\|t\|$ be its distance to the nearest integer. One clock can be stubborn if $n\|n\alpha\|$ stays bounded below by a positive constant. What happens when two such clocks run together?
+
+Choose
+\[
+ \alpha=\sqrt2,\qquad \beta=(3\sqrt2+1)/5,\qquad
+ P(n)=n\|n\alpha\|\|n\beta\|.
+\]
+Both numbers are quadratic irrationals. The important feature is the exact relation $5\beta=3\alpha+1$.
+
+\fig{
+\foreach \x/\t/\a in {0/1/45,3.9/2/18,7.8/3/7.5}{
+\draw[muted!55] (\x,0) circle (1.37);
+\draw[muted] (\x,1.2)--(\x,1.55);
+\draw[->,very thick,accent] (\x,0)--++({90-\a}:1.25);
+\draw[->,thick,rust] (\x,0)--++({90-.6*\a}:.94);
+\node at (\x,-1.77){step $\t$};}
+}{Schematic absolute phase errors after rescaling. Both shrink by the same factor and their sizes are in the ratio five to three.}
+
+\sub{First certify the difficulty}
+For $m$ nearest to $n\sqrt2$, the nonzero integer $|2n^2-m^2|$ is at least one. Since $n\sqrt2+m<4n$, we get $n\|n\alpha\|>1/4$. Also $5\|n\beta\|\ge\|5n\beta\|=\|3n\alpha\|>1/(12n)$, giving $n\|n\beta\|>1/60$.
+
+\boxx{Neither clock alone has arbitrarily good scaled returns. Together they do. Multiplying the separate lower bounds only gives a lower bound of order $1/n$ for $P(n)$.}
+\nextpageexp{A shared denominator}
+Define integers by $p_j+q_j\sqrt2=(1+\sqrt2)^j$ for $j\ge1$. Multiplication by $1+\sqrt2$ sends $(p,q)$ to $(p+2q,p+q)$, so $q_j$ tends to infinity. Conjugation gives
+\[
+ p_j^2-2q_j^2=(-1)^j,\qquad
+ e_j=|q_j\sqrt2-p_j|=\frac1{p_j+\sqrt2 q_j}.
+\]
+At $n_j=5q_j$ choose the integer approximations $5p_j$ and $3p_j+q_j$. The two errors are $5e_j$ and $3e_j$. Thus
+\[
+ P(n_j)\le75q_j e_j^2<\frac{75}{2q_j}.
+\]
+This tends to zero. For $j\ge3$ both errors are less than one half, so the first inequality is an equality. In particular
+\[
+ n_j P(n_j)=\frac{375}{(p_j/q_j+\sqrt2)^2}\ \longrightarrow\ \frac{375}{8}.
+\]
+The earlier lower bound makes the inverse-linear scale sharp up to constants for this pair.
+
+\sub{A numerical pitfall}
+When $q$ is large the two floating-point values $q\sqrt2$ and $p$ may round to the same number. The expression $1/(p+\sqrt2 q)$ avoids that subtraction. An apparent zero from rounded readings would be false for both irrational clocks.
+
+\boxx{\textbf{Lab.} Compare the exact integer norm $p_j^2-2q_j^2$ with the scaled product. Why does a sign that flips every step lead to a limit with no sign oscillation?}
+\nextpageexp{An entire family and its boundary}
+Let $\alpha$ be irrational and let $d\beta=a\alpha+b$ with $a,b,d$ integers and $d>0$. There exist arbitrarily large $q$ with $|q\alpha-p|\le1/q$ for some integer $p$. For completeness, among $0,\alpha,\ldots,Q\alpha$ modulo one two lie in the same one of $Q$ equal intervals. The resulting $1\le q\le Q$ has error at most $1/Q$. Irrationality prevents bounded denominators from doing this forever.
+
+At $n=dq$, the integer candidates $dp$ and $ap+bq$ give
+\[
+ n\|n\alpha\|\|n\beta\|\le d^2|a|/q.
+\]
+This proves the liminf assertion for every pair of this type. If either input is rational, its denominator already gives exact returns at all multiples.
+
+\sub{The missing relation}
+The synchronized construction requires one integer relation among $1,\alpha,\beta$. When they are rationally independent it supplies no second integer candidate. The general Littlewood question includes pairs with no such relation and both inputs badly approximable. A long numerical search alone would settle neither the liminf nor its negation.
+
+\credits{Clocks}{J. W. S. Cassels and H. P. F. Swinnerton-Dyer, \href{https://doi.org/10.1098/rsta.1955.0010}{\emph{On the product of three homogeneous linear forms}} (1955). Compare the reduction and finite witnesses on MathDB.}

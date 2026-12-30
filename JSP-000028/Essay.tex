@@ -1,0 +1,61 @@
+\input{../Theme.tex}
+\heading{Every fifth input}{Bateman--Horn}{JSP-000028}{https://mathdb.com/p/ua0992089e9c}{406223}
+List the positive integers $n$ for which $n^2+1$ is prime. Sort them by $n$ modulo five. Two of the five trays should stay empty after the first few cards. What fraction of all cards should be in the tray marked zero?
+
+\fig{
+\foreach \i/\a/\b in {0/1/5,1/2/4,2/0/2,3/0/3,4/2/1}{
+\pgfmathsetmacro{\p}{2.45*\i}
+\node at (\p,2.9) {$n\equiv\i$};
+\ifnum\a=0\draw[rust,fill=rust!7] (\p-.93,0) rectangle ++(1.86,2.36);
+\node at (\p,.52){blocked};\else
+\draw[accent,fill=accent!6] (\p-.93,0) rectangle ++(1.86,2.36);
+\node at (\p,.52){allowed};\fi
+\node at (\p,1.55){$f\equiv\a$};}
+}{The residues of $f(n)=n^2+1$ modulo five. An allowed tray may still contain many composite values.}
+
+For $n\equiv2,3\pmod5$ the value is divisible by five. The only positive input giving the prime five itself is $n=2$. Thus one blocked tray has a single exception, while the other never receives a prime.
+
+It is tempting to say that each allowed tray gets a third of all prime values by symmetry. But the list is sparse, and the actual counts need not be equal in any particular window. Congruences alone cannot prove an asymptotic count.
+
+\boxx{\textbf{Question.} The input density of multiples of five is $1/5$. Why does Bateman--Horn predict a share of $1/3$ among the prime-producing inputs? We can compute the ratio without estimating an infinite product numerically.}
+\nextpageexp{Change one local factor}
+For one irreducible integer polynomial $f$ with positive leading coefficient and no fixed prime divisor, let $\omega_f(p)$ count its roots modulo $p$. The predicted leading constant uses factors
+\[
+ L_p(f)=\frac{1-\omega_f(p)/p}{1-1/p}.
+\]
+Take $f(x)=x^2+1$ and $g_r(t)=f(5t+r)$. Both quadratics are irreducible over $\Q$ since they have no real root. For $p\ne5$ substitution permutes residues, so $\omega_{g_r}(p)=\omega_f(p)$. The factor at five is all that can change.
+
+For $r=0,1,4$ the new polynomial is a nonzero constant modulo five. It is primitive, since any common prime divisor would divide 25 and $r^2+1$. No prime divides all its values. Since $\omega_f(5)=2$,
+\[
+ \frac{L_5(g_r)}{L_5(f)}=\frac{1}{1-2/5}=\frac53.
+\]
+This is the ratio of every partial product past five. In the Bateman--Horn constants it gives $C(g_r)=5C(f)/3$.
+
+\sub{Pay for the shorter input interval}
+Let $N_r(X)$ count positive inputs $n\le X$ in tray $r$ giving primes, and $N(X)$ count all such inputs. Bateman--Horn for $f$ and the three admissible $g_r$ predicts
+\[
+ \frac{N_r(X)}{N(X)}\longrightarrow
+ \frac{5}{3}\lim_{X\to\infty}
+ \frac{\int_2^{(X-r)/5}dt/\log t}{\int_2^X dt/\log t}
+ =\frac13.
+\]
+The equal degree factors cancel. A possible $t=0$ changes only one term. The last step uses $\int_2^Xdt/\log t\sim X/\log X$.
+\nextpageexp{Change the modulus}
+Replace five by a prime $\ell$ and let $b=\omega_f(\ell)$. The same argument predicts equal share $1/(\ell-b)$ for each allowed residue. A blocked class contributes only when $n^2+1=\ell$, at most once for positive $n$. For allowed classes, the substitution remains primitive and all other local factors agree.
+
+\begin{center}
+\begin{tabular}{rlll}\toprule
+$\ell$ & roots of $x^2+1$ & allowed classes & predicted share each\\\midrule
+2 & 1 & 1 & $1$\\
+3 & none & 3 & $1/3$\\
+5 & 2, 3 & 3 & $1/3$\\
+13 & 5, 8 & 11 & $1/11$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\boxx{\textbf{Lab.} Change the modulus and input cutoff. Compare exact prime counts in each tray to their predicted proportions. Compare 3 with 5. Different obstructions can leave the same number of allowed trays.}
+
+\sub{Which parts are conditional?}
+The exceptional value, residue permutations, root counts and ratios of finite products are exact. The equal limiting shares above follow assuming the stated prime-value asymptotics. Even proving infinitely many prime values of this single quadratic would be substantial. The full conjecture also asks for simultaneous primality of polynomial families.
+
+\credits{Residues}{P. T. Bateman and R. A. Horn, \href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{\emph{A heuristic asymptotic formula concerning the distribution of prime numbers}} (1962).}

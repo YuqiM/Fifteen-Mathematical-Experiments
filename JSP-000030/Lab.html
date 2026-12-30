@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where the average breaks</title>
+<style>*{box-sizing:border-box}body{background:#f7f6ef;color:#162e43;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:800px;padding:clamp(18px,5vw,56px)}h1{font:normal clamp(2.3rem,5vw,3.7rem)/1.04 Georgia,serif;margin:24px 0}header{font-size:13px;letter-spacing:.09em;color:#00655f;border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+label{display:block;color:#08564f;font-weight:600;margin-top:22px}output{float:right;color:#974320;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00655f}
+section{border-left:4px solid #00746a;background:#e4efeb;padding:18px 20px;margin:28px 0 15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0 0 6px}section p{margin:0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th{background:#19374a;color:white}td,th{padding:9px 12px;white-space:nowrap}tr:nth-child(even){background:#e8edea}div{overflow:auto}footer{font-size:13px;margin-top:30px;color:#40576a}a{color:#00655f}</style>
+<main><header>JSP-000030 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</header><h1>Where the average breaks</h1><p>Sum the worst reduced-class errors for the odd moduli in the upper half that survive the cutoff. This is a subtotal, not the full conjectural sum.</p><label>Maximum x <output>100</output><input type="range" min="10" max="460" value="100"></label><label>Exponent in hundredths <output>100</output><input type="range" min="50" max="100" value="100"></label>
+<section aria-live="polite"><h2 id="result"></h2><p id="note"></p></section><div><table id="readings"></table></div>
+<footer><a href="Essay.pdf">Read the argument</a> &nbsp; · &nbsp; <a href="https://mathdb.com/p/o35ecbb5c02b">MathDB problem</a><p>Yuqi Meng directed publication. ChatGPT generated the experiment. Version 1.0.0 · Exposition only.</p></footer></main>
+<script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const fmt=x=>Number(x.toPrecision(8)).toString()
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true}
+
+function run(a,b){
+const ps=range(2,a).filter(prime),cut=Math.floor(a**(b/100)+1e-10),rows=[];let total=0
+for(let q=Math.floor(a/2)+1;q<=cut;q++){if(q%2===0)continue
+const counts=Array(q).fill(0);for(let p of ps)counts[p%q]++
+let c=counts.filter((x,i)=>gcd(i,q)===1),avg=ps.length/c.length,e=Math.max(...c.map(x=>Math.abs(x-avg)))
+rows.push([q,counts[1],counts[2],fmt(e)]);total+=e}
+return ['Subtotal '+fmt(total),'Cutoff '+cut+'. There are '+rows.length+' tested moduli giving a lower bound of '+rows.length/2+'. Up to twelve rows shown.',['q','Class 1','Class 2','Max error'],rows.slice(0,12),[total,rows.length]]
+}
+</script>
+<script>
+const controls=[...document.querySelectorAll('input')],outputs=[...document.querySelectorAll('output')],get=id=>document.getElementById(id)
+function refresh(){
+const [title,explain,headers,rows]=run(+controls[0].value,controls[1]?+controls[1].value:0)
+outputs.forEach((e,i)=>e.value=controls[i].value)
+get('result').textContent=title;get('note').textContent=explain
+get('readings').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+controls.forEach(c=>c.oninput=refresh);refresh()
+</script></html>

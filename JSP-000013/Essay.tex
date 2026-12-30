@@ -1,0 +1,57 @@
+\input{../Theme.tex}
+\heading{Two rows gone}{Hadamard conjecture}{JSP-000013}{https://mathdb.com/p/ma383ea85eb7}{315867}
+A recorder stores a square sign matrix one row at a time. Two rows are lost. You know only that the survivors are pairwise orthogonal. Is a decoder guaranteed to succeed, even if the sender never finished the original matrix?
+
+Let $n\ge4$ be divisible by four. Write $A$ for the $(n-2)\times n$ matrix of surviving signs, with $AA^{\mathsf T}=nI_{n-2}$. Form the residual matrix
+\[
+ B=nI_n-A^{\mathsf T}A.
+\]
+Each diagonal entry is two. Each off-diagonal entry is an even integer because it is the negative of a sum of $n-2$ signs.
+
+\fig{
+\foreach \x/\y/\a/\b in {0/0/1/1,2.35/0/1/-1,4.7/0/-1/1,7.05/0/-1/-1}{
+\draw[muted!45,->] (\x-1.05,0)--(\x+1.05,0);
+\draw[muted!45,->] (\x,-1.05)--(\x,1.05);
+\draw[->,very thick,accent] (\x,0)--++(.83*\a,.83*\b);
+\node at (\x,-1.49){$(\a,\b)$};}
+}{The four possible missing columns. Their pairwise dot products can only be $2$, $0$ or $-2$.}
+
+If the missing rows are stacked into a matrix $U$, we would need $U^{\mathsf T}U=B$. That is a demand on columns even though we lost rows. Can $B$ always be realized by the four arrows above?
+
+\boxx{\textbf{A test with no guessing.} Choose the first column as a reference. An entry of $2$ means copy its arrow. An entry of $-2$ means reverse it. A zero signals a second axis.}
+\nextpageexp{Why only two axes appear}
+Put $P=A^{\mathsf T}A/n$. It is symmetric and
+\[
+ P^2=A^{\mathsf T}(AA^{\mathsf T})A/n^2=P.
+\]
+The rows are independent, so $I-P$ is an orthogonal projection of rank two. Hence $B=n(I-P)$ is positive semidefinite of rank two. Choose an orthonormal basis of that plane. In this basis the projected coordinate vectors, multiplied by $\sqrt n$, give a Gram representation of $B$ by vectors $v_j$ of length $\sqrt2$.
+
+By Cauchy--Schwarz and evenness, $\langle v_i,v_j\rangle$ is $-2,0$ or $2$. Two vectors are therefore opposite, perpendicular or identical. Relative to $v_1$ they lie on two perpendicular axes. Rank two guarantees a second axis occurs.
+
+Rotate or reflect the plane so that $v_1=(1,1)$ and a chosen perpendicular $v_j=(1,-1)$. Now all columns are sign pairs. Read their signs from rows 1 and $j$ of $B$. This constructs $U$ without a numerical eigendecomposition.
+
+\sub{Check both directions}
+Stacking $A$ over $U$ gives a square sign matrix $H$ with
+\[
+ H^{\mathsf T}H=A^{\mathsf T}A+B=nI.
+\]
+Consequently $H^{-1}=H^{\mathsf T}/n$ and $HH^{\mathsf T}=nI$ too. This proves completion.
+
+\boxx{The first arrow has four choices and the second has two. They amount to sign changes and exchange of the two missing rows. With column labels fixed there is no further freedom.}
+\nextpageexp{Try the decoder}
+For $n=4$ retain $(1,1,1,1)$ and $(1,1,-1,-1)$. Direct subtraction gives
+\[
+ B=\begin{pmatrix}
+ 2&-2&0&0\\-2&2&0&0\\0&0&2&-2\\0&0&-2&2
+ \end{pmatrix}.
+\]
+Choose columns 1 and 3 as references. Read out $(1,1),(-1,-1),(1,-1),(-1,1)$. Splitting them horizontally gives the missing two rows.
+
+\boxx{\textbf{Lab.} Erase any pair of rows from an order-eight Sylvester matrix. The program reconstructs from the survivors alone, then checks the entire Gram matrix. An answer can be correct even when the two recovered rows appear in the opposite order.}
+
+\sub{A precise reformulation}
+For each multiple of four, the existence of $n-2$ orthogonal sign rows of length $n$ is equivalent to the existence of a full Hadamard matrix. One direction deletes rows. The other is the argument above. Constructing the initial rectangle uniformly in $n$ remains the obstacle.
+
+Parity is doing real work. With three rows missing, diagonal entries become three and inner products of magnitude one are possible. The two-axis argument ends there, regardless of which stronger completion theorems one uses.
+
+\credits{Rows}{For background on completion see E. P. Verheiden, \href{https://thesis.caltech.edu/2899/}{\emph{Arithmetical Properties of Combinatorial Matrices}}. Compare the Sylvester construction recorded on MathDB.}

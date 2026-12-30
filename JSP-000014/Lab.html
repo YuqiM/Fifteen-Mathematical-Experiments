@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Who can turn the square?</title>
+<style>*{box-sizing:border-box}body{background:#f7f6ef;color:#162e43;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:800px;padding:clamp(18px,5vw,56px)}h1{font:normal clamp(2.3rem,5vw,3.7rem)/1.04 Georgia,serif;margin:24px 0}header{font-size:13px;letter-spacing:.09em;color:#00655f;border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+label{display:block;color:#08564f;font-weight:600;margin-top:22px}output{float:right;color:#974320;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00655f}
+section{border-left:4px solid #00746a;background:#e4efeb;padding:18px 20px;margin:28px 0 15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0 0 6px}section p{margin:0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th{background:#19374a;color:white}td,th{padding:9px 12px;white-space:nowrap}tr:nth-child(even){background:#e8edea}div{overflow:auto}footer{font-size:13px;margin-top:30px;color:#40576a}a{color:#00655f}</style>
+<main><header>JSP-000014 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</header><h1>Who can turn the square?</h1><p>The square uses operations 1–4 for rotations and 5–8 for reflections. The fifth roots use only the four choices of multiplier. Try to fix two labels.</p><label>Family · 0 radical, 1 cyclotomic <output>0</output><input type="range" min="0" max="1" value="0"></label><label>Operation number <output>5</output><input type="range" min="1" max="8" value="5"></label>
+<section aria-live="polite"><h2 id="result"></h2><p id="note"></p></section><div><table id="readings"></table></div>
+<footer><a href="Essay.pdf">Read the argument</a> &nbsp; · &nbsp; <a href="https://mathdb.com/p/j2db76c50884">MathDB problem</a><p>Yuqi Meng directed publication. ChatGPT generated the experiment. Version 1.0.0 · Exposition only.</p></footer></main>
+<script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const fmt=x=>Number(x.toPrecision(8)).toString()
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true}
+
+function run(a,b){
+let k=(b-1)%4
+if(a&&b>4)return ['Only four operations','Choose operation 1 to 4 for this quartic.',['Label'],[],null]
+const f=j=>a?(k+1)*j%5:(k+(b>4?-j:j)+4)%4,labels=a?[1,2,3,4]:[0,1,2,3],perm=labels.map(f)
+let order=1,q=perm;while(q.some((x,i)=>x!==labels[i])&&order<8){q=q.map(f);order++}
+return ['Order '+order+' · '+labels.filter(x=>f(x)===x).length+' fixed',a?'Multiply exponents by '+(k+1)+' modulo 5.':'Send j to '+k+(b>4?' − j':' + j')+' modulo 4.',['Label','Image','Second image'],labels.map(j=>[j,f(j),f(f(j))]),perm.join('')]
+}
+</script>
+<script>
+const controls=[...document.querySelectorAll('input')],outputs=[...document.querySelectorAll('output')],get=id=>document.getElementById(id)
+function refresh(){
+const [title,explain,headers,rows]=run(+controls[0].value,controls[1]?+controls[1].value:0)
+outputs.forEach((e,i)=>e.value=controls[i].value)
+get('result').textContent=title;get('note').textContent=explain
+get('readings').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+controls.forEach(c=>c.oninput=refresh);refresh()
+</script></html>

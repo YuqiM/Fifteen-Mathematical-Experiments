@@ -1,0 +1,53 @@
+\input{../Theme.tex}
+\heading{The symmetry that disappears}{Mumford--Tate}{JSP-001048}{https://mathdb.com/p/m0e48b2f803f}{332879}
+Watch two instruments record an action on a two-dimensional space. Both see arbitrary diagonal changes of scale. One also records an exchange of the two coordinates. How can the instruments disagree on a symmetry yet agree on the connected algebraic group?
+
+Work in characteristic zero, over an algebraically closed field. Write
+\[
+ D=\begin{pmatrix}2&0\\0&3\end{pmatrix},\quad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ T=\{\operatorname{diag}(a,b):ab\ne0\}.
+\]
+We will find the Zariski closures of $\langle D\rangle$ and $\langle D,S\rangle$ inside $\mathrm{GL}_2$. A Zariski closure retains all polynomial identities common to the observed matrices.
+
+\fig{
+\foreach \x/\label in {0/{T},6.6/{TS}}{
+\draw[accent,rounded corners,fill=accent!5] (\x,0) rectangle ++(4.3,3.3);
+\node at (\x+2.15,2.91) {$\label$};
+\foreach \i in {0,1}{\foreach \j in {0,1}{\draw[muted!40] (\x+1.11+\i,.35+\j) rectangle ++(.95,.95);}}}
+\foreach \i/\j in {0/1,1/0}{\fill[accent] (1.11+\i,.35+\j) rectangle ++(.95,.95);}
+\foreach \i in {0,1}{\fill[rust] (7.71+\i,.35+\i) rectangle ++(.95,.95);}
+\draw[<->] (4.55,1.65)--(6.35,1.65) node[midway,above] {$S$};
+}{Colored slots are nonzero. The two patterns cannot meet inside the invertible matrices.}
+
+\boxx{\textbf{First surprise.} One generator suffices to fill a two-dimensional torus in the Zariski sense. A plot in the usual real topology would give a very different impression.}
+\nextpageexp{An exponential sequence detects a polynomial}
+Suppose a Laurent polynomial on $T$ vanishes at every nonnegative power of $D$. Combining like terms gives
+\[
+ 0=\sum_{j=1}^{r}c_j(2^{a_j}3^{b_j})^n,\qquad n=0,1,\ldots,
+\]
+with distinct integer exponent pairs. Unique factorization makes the bases $\lambda_j=2^{a_j}3^{b_j}$ distinct, including when exponents are negative. The first $r$ equations have Vandermonde determinant
+\[
+ \prod_{i<j}(\lambda_j-\lambda_i)\ne0.
+\]
+All coefficients vanish. Thus $\langle D\rangle$ is dense in $T$. The same argument with $2^{ma_j}3^{mb_j}$ works after sampling only every $m$th power for any positive $m$.
+
+\sub{Add the exchange}
+Since $S^2=I$ and $S$ normalizes $T$, each word lies in $T$ or $TS$. Conversely the closure contains $T$ and its translate by $S$. Each piece is closed in $\mathrm{GL}_2$ by its two zero entries. They are disjoint and each is a copy of the irreducible torus. Thus the closure has two connected components and the identity component is $T$.
+
+\boxx{\textbf{Control.} Replace 3 by 4. Now $b-a^2$ vanishes on every power, so even infinitely many samples of the diagonal action do not fill $T$. In the determinant argument, two bases have become equal.}
+\nextpageexp{Why the superscript matters}
+Let $\Gamma'$ have finite index in a group $\Gamma$ of invertible matrices. Write $H$ and $G$ for their respective Zariski closures. Taking closure in a finite coset decomposition gives
+\[
+ G=\bigcup_{i=1}^r g_i H.
+\]
+After duplicate cosets are removed the pieces are disjoint closed sets, each also open in $G$. The component containing the identity must stay in $H$. Conversely the identity component of $H$ is connected in $G$, so $G^\circ=H^\circ$.
+
+For an abelian variety $A/K$, replacing $K$ by a finite extension restricts the Galois action on the rational $\ell$-adic Tate module to a finite-index subgroup of the old image. The connected algebraic group therefore survives the change. With a fixed embedding into $\C$, the complex abelian variety and its Hodge data stay the same as well.
+
+\sub{The actual comparison}
+Mumford--Tate predicts $G_\ell^\circ=\mathrm{MT}(A)_{\Q_\ell}$ after identifying the underlying spaces. Our argument proves invariance of the left side under finite extensions. It gives neither the missing inclusion nor an abelian variety realizing the toy matrices. The more ambitious comparison arguments on MathDB concern precisely that extra arithmetic.
+
+\boxx{\textbf{Lab.} Try monomials $1,a,b,a^2$. Replace the second base 3 by 4. One factor of the Vandermonde determinant vanishes for every sampling stride.}
+
+\credits{Components}{M. Larsen and R. Pink, \href{https://people.math.ethz.ch/~pink/ftp/LP4.pdf}{\emph{A connectedness criterion for $\ell$-adic Galois representations}}. See the linked MathDB bibliography on the comparison.}

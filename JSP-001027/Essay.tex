@@ -1,0 +1,47 @@
+\input{../Theme.tex}
+\heading{Which side pays the toll?}{Termination of flips}{JSP-001027}{https://mathdb.com/p/eb0c54a24dfa}{394012}
+Take the affine threefold $Z$ of $2\times2$ matrices $M$ with determinant zero. Every nonzero member is a rank-one matrix $uv^{\mathsf T}$. Its column and row lines are both determined. At zero, either line can be chosen freely.
+
+Keep the column line to obtain $X$. Keep the row line to obtain $X^+$. Each space is a closed incidence subvariety of $Z\times\PP^1$, so its map to $Z$ is projective. Each is an isomorphism away from zero with one exceptional $\PP^1$ over zero.
+
+\fig{
+\node[align=center] (a) at (0,2.8) {$X$\\keep $[u]$};
+\node[align=center] (b) at (8.8,2.8) {$X^+$\\keep $[v]$};
+\node (c) at (4.4,0) {$Z$};
+\draw[->,accent] (a)--(c);\draw[->,accent] (b)--(c);
+\draw[->,dashed,rust] (a)--(b) node[midway,above] {exchange the remembered line};
+\node at (.7,.65) {$D\cdot C=-1$};\node at (8.3,.65) {$D^+\cdot C^+=1$};
+}{Both maps contract a curve. One fixed boundary gives a direction to the dashed arrow.}
+
+The smooth spaces look identical. Over the chosen column line each column lies in its tautological line, so $X$ is the total space of $\mathcal O(-1)\oplus\mathcal O(-1)$ over $\PP^1$. Transposition gives the same description of $X^+$. Both contractions are small, since a curve has codimension two here.
+
+\boxx{Without a boundary this is the familiar flop. Mark the plane of matrices with second column zero and give it a coefficient $0<b<1$. Which way is now a negative step?}
+\nextpageexp{Follow the same plane on both sides}
+Let $C,C^+$ be the two zero sections and $D,D^+$ the strict transforms of the marked plane. Away from zero its equation is $v_2=0$.
+
+\sub{Keep the column line}
+The second column is a section of the pullback of $\mathcal O(-1)$ on the total space $X$. Its zero divisor is $D$, a smooth subbundle containing $C$. Restricting the associated line bundle to $C$ gives
+\[
+ D\cdot C=\deg\mathcal O_{\PP^1}(-1)=-1.
+\]
+A divisor containing a curve can have negative degree on it.
+
+\sub{Keep the row line}
+Now $[v]$ is a base point. The condition $v_2=0$ selects the single point $[1:0]$ on the base. Its inverse image $D^+$ meets $C^+$ transversely once. Thus $D^+\cdot C^+=1$.
+
+The canonical bundle of a vector bundle total space with projection $p$ is $p^*(K_{\rm base}\otimes(\det E)^{-1})$, by its tangent sequence. Here the two degree $-2$ terms cancel. Both canonical bundles are trivial. We conclude
+\[
+ (K_X+bD)\cdot C=-b,\qquad (K_{X^+}+bD^+)\cdot C^+=b.
+\]
+\boxx{\textbf{Lab.} Move $b$ toward zero. At zero both signs disappear. Reversing the arrow while keeping $b$ positive would start from the wrong sign.}
+\nextpageexp{One arrow versus an infinite path}
+The incidence descriptions give more than the intersection numbers. The pullback of $\mathcal O(1)$ from the remembered line is relatively very ample in each closed embedding into $Z\times\PP^1$. Hence $-(K_X+bD)$ and $K_{X^+}+bD^+$ are relatively ample as real divisors. Both spaces are smooth, so locally factorial, and the smooth boundary with coefficient below one gives a klt pair.
+
+All contracted curves on either side lie in the unique exceptional line. Its class is nonzero by the degree test. Thus each relative cone of curves has one ray. These facts verify the defining conditions for this flip over the fixed base $Z$.
+
+\sub{Why this does not prove termination}
+In this diagram there is no further negative ray on the right. A general projective morphism may have several. Excluding a two-step reversal alone would not even rule out an infinite chain of different models. A strictly descending real quantity could tend to a limit forever. A nonnegative integer decreasing at every step would be enough, if one could construct it.
+
+The MathDB manuscripts distinguish specific dimensions, choices of boundary and types of program. No such global decreasing integer for arbitrary real-boundary klt flips is assumed here.
+
+\credits{Flip}{M. Wemyss, \href{https://www.maths.gla.ac.uk/~mwemyss/Survey1904.pdf}{\emph{A lockdown survey on cDV singularities}}. For pairs and contractions see J. Koll\'ar and S. Mori, \emph{Birational Geometry of Algebraic Varieties}.}

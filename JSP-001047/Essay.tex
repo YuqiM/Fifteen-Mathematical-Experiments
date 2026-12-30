@@ -1,0 +1,50 @@
+\input{../Theme.tex}
+\heading{A graph changes its coefficients}{Absolute Hodge classes}{JSP-001047}{https://mathdb.com/p/u360e46bfca6}{370916}
+Consider the graph in $\PP^2\times\PP^2$ of the map
+\[
+ f_c([X:Y:Z])=[X^d:cY^d:Z^d],\qquad c\in\C^\times,\quad d\ge1.
+\]
+The three forms have no common projective zero. Choose $c=i$ and conjugate it. The graph moves. For instance, the point over $[1:1:1]$ has second coordinate $[1:i:1]$ before the change and $[1:-i:1]$ after it.
+
+Does its cohomology class move too? There are three measurements to make. Let $h,k$ be the hyperplane classes from the first and second factors. On the graph they restrict to $H$ and $dH$ on the source plane.
+
+\fig{
+\foreach \x/\lab/\val/\n in {0/{h^2}/1/1,4.5/{hk}/d/3,9/{k^2}/{d^2}/9}{
+\node at (\x,2.95) {$\lab$};
+\draw[muted!60] (\x-1.32,0) rectangle (\x+1.32,2.46);
+\foreach \j in {1,...,\n}{\fill[accent] ({\x-.8+.8*mod(\j-1,3)},{1.99-.76*floor((\j-1)/3)}) circle (3.4pt);}
+\node at (\x,-.43) {$\val$};}
+}{Intersection numbers for degree three, represented by dots. General linear sections count with multiplicities.}
+
+\boxx{\textbf{A reversal to watch.} The first measurement is one. The coefficient of $h^2$ in the class is usually much larger. Which basis element does a measurement with $h^2$ actually detect?}
+\nextpageexp{Recover the class by duality}
+The cohomology ring with rational coefficients is
+\[
+ \Q[h,k]/(h^3,k^3),\qquad \int h^2k^2=1.
+\]
+This follows from the projective space formula and K\"unneth. Use the usual Tate twists for cycle classes. Write the codimension-two class of the graph as $A h^2+Bhk+C k^2$. Integration on the graph gives
+\[
+ \int [\Gamma]h^2=1,\qquad
+ \int [\Gamma]hk=d,\qquad
+ \int [\Gamma]k^2=d^2.
+\]
+Multiplication in the ring makes the left sides $C,B,A$ respectively. The reversed order is forced by the top monomial. We obtain
+\[
+ [\Gamma_{f_c}]=d^2 h^2+d hk+k^2.
+\]
+The formula contains no $c$. It survives every field automorphism $\sigma$ of $\C$, which takes $c$ to another nonzero coefficient.
+
+\sub{A stronger calculation on this space}
+On a product of projective spaces, all even-degree rational Betti classes are rational combinations of products of hyperplanes. Those monomials are classes of products of linear subspaces and are of type $(p,p)$ in degree $2p$. This computes all the relevant classes on these products, including ones given as abstract vectors rather than as individual graphs.
+
+\boxx{\textbf{Try a negative coefficient.} The difference of the degree-two and degree-one graph classes is $3h^2+hk$. Its rational description transfers just as well as either effective cycle.}
+\nextpageexp{Transport in two realizations}
+Why is a Betti calculation enough here? A general automorphism of $\C$ need not be continuous. It would be unjustified to act on singular chains by applying $\sigma$ pointwise. The reason this example works is the algebraic description of the classes.
+
+In de Rham cohomology, pullback of the hyperplane line bundles under change of coefficients transports their first Chern classes to the corresponding classes on the conjugate space. In \'etale cohomology the same statement holds with the Tate twist, by functoriality of the Kummer construction. The comparison isomorphisms identify these classes with the rational Betti generators in the chosen normalization. Cup products and rational sums preserve these compatibilities.
+
+Consequently both transported components come from the \emph{same} rational Hodge class on the conjugate product, exactly as required in the paired formulation. The argument works for products over a field of definition as well, after choosing embeddings. It does not supply an algebraic description for arbitrary Hodge classes on other varieties.
+
+\boxx{\textbf{Lab.} Choose $d$ and switch the coefficient from $i$ to $-i$. The marked point changes. The three tests and the recovered coefficient vector stay fixed. Then change $d$ and watch which entries respond.}
+
+\credits{Graph}{F. Charles and C. Schnell, \href{https://www.imo.universite-paris-saclay.fr/~francois.charles/AH.pdf}{\emph{Notes on absolute Hodge classes}}. The general orbit argument proposed by Xiru An on MathDB is outside this calculation.}

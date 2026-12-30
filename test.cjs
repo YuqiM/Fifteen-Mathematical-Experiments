@@ -1,0 +1,26 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+function check(id,test){
+ const html=fs.readFileSync(id+'/Lab.html','utf8')
+ const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1])
+ assert.equal(code.length,2)
+ const inputs=[...html.matchAll(/<input type="range" min="(-?\d+)" max="(-?\d+)" value="(-?\d+)"/g)].map(m=>({value:m[3]}))
+ const doc={querySelectorAll:()=>inputs,getElementById:()=>({})}
+ const c=new Function('document',code.join('\n')+';return {run,range,gcd,prime}')(doc)
+ test(c)
+ console.log(id+' passed')
+}
+check('JSP-001043',({run,range,gcd,prime})=>{for(let n=8;n<=108;n++)for(let r=1;r<=7;r++){const v=run(n,r)[4];assert(v*r>=n);assert.equal(v*r===n,n%r===0)}})
+check('JSP-001045',({run,range,gcd,prime})=>{assert.deepEqual(range(1,4).map(i=>run(i,0)[4]),[2,2,0,1])})
+check('JSP-001049',({run,range,gcd,prime})=>{for(const h of [1,5,19,45])for(const b of [0,1])assert.equal(run(h,b)[4],2+2*b)})
+check('JSP-001029',({run,range,gcd,prime})=>{for(let h=1;h<=30;h++)assert.equal(run(3,h)[4],4*range(1,h).reduce((s,k)=>s+range(1,k).filter(j=>gcd(j,k)===1).length,0))})
+check('JSP-001048',({run,range,gcd,prime})=>{for(let b=1;b<=8;b++){assert.equal(run(4,b)[4],0n);assert(run(3,b)[4]>0n)}})
+check('JSP-001047',({run,range,gcd,prime})=>{for(let d=1;d<=14;d++){assert.deepEqual(run(d,0)[3],run(d,1)[3]);assert.equal(run(d,0)[4],d*d)}})
+check('JSP-001027',({run,range,gcd,prime})=>{for(let n=0;n<=99;n++){const r=run(n,0)[3];assert.equal(r[0][2]+r[1][2],0);assert.equal(r[0][2]<0,n>0)}})
+check('JSP-001037',({run,range,gcd,prime})=>{for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){let v=run(a,b)[4];assert(v>=run(a,b)[3][0][2]);if(Math.abs(a)<5)assert(v>0)}})
+check('JSP-000037',({run,range,gcd,prime})=>{for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){let r=run(a,b);assert.deepEqual(r[4],[a,b]);assert(r[3].every(e=>e[3]==='-0.25, 0, 0'))}})
+check('JSP-000013',({run,range,gcd,prime})=>{for(let i=1;i<=8;i++)for(let j=1;j<=8;j++)assert.equal(run(i,j)[4],i===j?null:true)})
+check('JSP-000014',({run,range,gcd,prime})=>{for(const f of [0,1]){let n=f?4:8;assert.equal(new Set(range(1,n).map(i=>run(f,i)[4])).size,n)}})
+check('JSP-000016',({run,range,gcd,prime})=>{for(let j=3;j<=65;j++)assert.equal(run(j,0)[4],j%2?-1n:1n)})
+check('JSP-000025',({run,range,gcd,prime})=>{for(let k=1;k<=80;k++)for(let f=0;f<2;f++){let z=run(k,f);for(let r of z[3])assert(Math.abs(Number(r[3])-Math.log(z[4]))<1e-6)}})
+check('JSP-000028',({run,range,gcd,prime})=>{for(let b=1;b<=4;b++){let r=run(1600,b)[4],p=r.length;for(let i=0;i<p;i++)if((i*i+1)%p===0)assert.equal(r[i],Number(i*i+1===p))}assert.deepEqual(run(10,3)[4],[1,2,1,0,1])})
+check('JSP-000030',({run,range,gcd,prime})=>{for(let x=10;x<=460;x+=7)for(let b of [50, 90, 99,100]){const [s,n]=run(x,b)[4];assert(s>=n/2-1e-8);if(b===100)assert(n>=x/4-1)}})

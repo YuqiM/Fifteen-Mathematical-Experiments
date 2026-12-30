@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The symmetry that disappears</title>
+<style>*{box-sizing:border-box}body{background:#f7f6ef;color:#162e43;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:800px;padding:clamp(18px,5vw,56px)}h1{font:normal clamp(2.3rem,5vw,3.7rem)/1.04 Georgia,serif;margin:24px 0}header{font-size:13px;letter-spacing:.09em;color:#00655f;border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+label{display:block;color:#08564f;font-weight:600;margin-top:22px}output{float:right;color:#974320;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00655f}
+section{border-left:4px solid #00746a;background:#e4efeb;padding:18px 20px;margin:28px 0 15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0 0 6px}section p{margin:0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th{background:#19374a;color:white}td,th{padding:9px 12px;white-space:nowrap}tr:nth-child(even){background:#e8edea}div{overflow:auto}footer{font-size:13px;margin-top:30px;color:#40576a}a{color:#00655f}</style>
+<main><header>JSP-001048 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</header><h1>The symmetry that disappears</h1><p>Test the monomials 1, x, y, x² on powers of diag(2,b). See what happens when two bases coincide.</p><label>Second base b <output>3</output><input type="range" min="3" max="4" value="3"></label><label>Sampling stride <output>2</output><input type="range" min="1" max="8" value="2"></label>
+<section aria-live="polite"><h2 id="result"></h2><p id="note"></p></section><div><table id="readings"></table></div>
+<footer><a href="Essay.pdf">Read the argument</a> &nbsp; · &nbsp; <a href="https://mathdb.com/p/m0e48b2f803f">MathDB problem</a><p>Yuqi Meng directed publication. ChatGPT generated the experiment. Version 1.0.0 · Exposition only.</p></footer></main>
+<script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const fmt=x=>Number(x.toPrecision(8)).toString()
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true}
+
+function run(a,b){
+let v=[1n,2n,BigInt(a),4n].map(x=>x**BigInt(b)),d=1n
+for(let i=0;i<4;i++)for(let j=0;j<i;j++)d*=v[i]-v[j]
+return [d===0n?'Singular test':'Four independent tests','Exact determinant = '+d+'. Distinctness for this list alone does not prove density.',['n','1','x','y','x²'],range(0,3).map(k=>[k*b,...v.map(t=>String(t**BigInt(k)))]),d]
+}
+</script>
+<script>
+const controls=[...document.querySelectorAll('input')],outputs=[...document.querySelectorAll('output')],get=id=>document.getElementById(id)
+function refresh(){
+const [title,explain,headers,rows]=run(+controls[0].value,controls[1]?+controls[1].value:0)
+outputs.forEach((e,i)=>e.value=controls[i].value)
+get('result').textContent=title;get('note').textContent=explain
+get('readings').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+controls.forEach(c=>c.oninput=refresh);refresh()
+</script></html>

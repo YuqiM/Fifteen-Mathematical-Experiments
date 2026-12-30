@@ -1,0 +1,53 @@
+\input{../Theme.tex}
+\heading{Four points and a stopping rule}{Algorithmic Mordell}{JSP-001049}{https://mathdb.com/p/p7888c099ded}{332964}
+A search over rational $x$ for which $x^8+1$ is a square gives a very short list. There is a trap even if we can prove we have tried enough values. Two points on the smooth projective curve have no finite $x$ at all.
+
+Start with $y^2=x^8+1$ over $\Q$. The polynomial has eight simple complex roots, since it has none in common with $8x^7$. A double cover of the projective line branches at those eight points. At the other end use
+\[
+ u=1/x,\qquad v=y/x^4,\qquad v^2=1+u^8.
+\]
+Here $u=0$ gives $v=\pm1$. Both are smooth and unramified, since $2v\ne0$. These two charts give the smooth projective model, finite over the projective line. The cover is geometrically connected because a function with a simple zero cannot be a square. Riemann--Hurwitz gives $2g-2=-4+8$, hence $g=3$.
+
+\fig{
+\foreach \p/\a/\b in {0/x/y,6/u/v}{
+\draw[muted,->] (\p-2,0)--(\p+2,0) node[right] {$\a$};
+\draw[muted,->] (\p,-1.7)--(\p,1.7) node[above] {$\b$};
+\foreach \s in {1,-1}{
+\draw[accent,domain=-1.16:1.16,samples=50] plot ({\p+1.35*\x},{\s*.72*sqrt(1+(\x)^8)});
+\fill[rust] (\p,\s*.72) circle (2.8pt);}}
+}{Two coordinate origins. The marked points of the right chart lie over infinity in the left chart.}
+
+\boxx{\textbf{The remaining task.} If $x=a/b\ne0$ in lowest terms, then $(b^4 y)^2=a^8+b^8$. A rational number with integral square is integral. So a nonzero point would give a positive solution of $A^4+B^4=C^2$ with $A=a^2$ and $B=b^2$.}
+\nextpageexp{A smaller solution from any solution}
+Here is Fermat's descent. Suppose $A^4+B^4=C^2$ has a positive solution, with $C$ as small as possible. A common factor of $A,B$ could be removed, reducing $C$. Two odd fourth powers sum to 2 modulo 16, which is impossible for a square. Take $A$ odd and $B$ even.
+
+The primitive right triangle with legs $A^2,B^2$ gives coprime $m>n>0$ of opposite parity satisfying
+\[
+ A^2=m^2-n^2,\quad B^2=2mn,\quad C=m^2+n^2.
+\]
+Here $m$ is odd, since otherwise $A^2\equiv-1\pmod4$. By unique factorization $m=r^2$, $n=2s^2$. The odd prime exponents must be even, and the exponent of 2 in $n$ must be odd.
+
+\sub{Use the triangle a second time}
+Now $A^2+n^2=m^2$ and $\gcd(A,n)=1$. Parameterize this primitive triangle in turn. For coprime positive $h>k$,
+\[
+ m=h^2+k^2,\qquad 2s^2=n=2hk.
+\]
+Thus $h$ and $k$ are coprime factors of a square. Write $h=d^2,k=e^2$. We have produced
+\[
+ d^4+e^4=h^2+k^2=m=r^2,\qquad r<C.
+\]
+This contradicts minimality. The proof rules out every nonzero rational $x$ at once.
+
+\boxx{\textbf{Triangle fact used twice.} In a primitive triple with odd leg $a$, even leg $b$ and hypotenuse $c$, the coprime integers $(c+a)/2$ and $(c-a)/2$ multiply to $(b/2)^2$. They are squares, yielding the stated parametrization.}
+\nextpageexp{An output certificate}
+Return the two records $(x,y)=(0,1),(0,-1)$ and the two records $(u,v)=(0,1),(0,-1)$. Identical-looking ordered pairs describe distinct points because the chart is part of the answer. The transition map only applies where the first coordinate is nonzero.
+
+\sub{Which line makes the procedure halt?}
+The program for this input can simply output four tagged records and stop. Substitution proves soundness. The second chart and the descent prove completeness. Faltings's finiteness theorem by itself would give no instruction for deciding when a height search has exhausted its list.
+
+\boxx{\textbf{Lab.} Enumerate reduced fractions of height at most $H$ and test the cleared integer using exact arithmetic. Toggle the second chart. Increasing $H$ never fixes an omitted chart.}
+
+\sub{Change the input field}
+Over $\Q(\sqrt2)$ the point $(1,\sqrt2)$ immediately escapes the rational list. The primitive-integer argument was field dependent. The prize target needs one algorithm for arbitrary input curves of genus at least two and all specified finite extensions. This example illustrates what its completeness argument must buy. The general height-based proposals on MathDB must address that quantifier separately.
+
+\credits{Descent}{K. Conrad, \href{https://kconrad.math.uconn.edu/ross2007/descent.pdf}{\emph{Proofs by Descent}}. Compare A. Javanpeykar, \href{https://arxiv.org/abs/1604.05043}{arXiv:1604.05043}, and the height-based entries on MathDB.}

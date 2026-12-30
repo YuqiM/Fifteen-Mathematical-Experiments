@@ -1,0 +1,62 @@
+\input{../Theme.tex}
+\heading{Mass along a moving sphere}{Spacetime Penrose inequality}{JSP-001037}{https://mathdb.com/p/kc8debc7c193}{405787}
+Start at a round horizon. Walk outward in proper distance $s$. Write the metric and the eigenvalues of its second fundamental form in an orthonormal frame as
+\[
+ g=ds^2+r(s)^2 d\Omega^2,\qquad k=\operatorname{diag}(a,b,b).
+\]
+A sphere has area $4\pi r^2$. Put $v=r'$ and $w=rb$. The outgoing expansion in our sign convention is $2(v+w)/r$. Assume $v+w=0$ at $s=0$, radius $r_0>0$, and $v>|w|$ everywhere outside. The latter is a genuine extra hypothesis.
+
+\fig{
+\foreach \p/\r in {0/.72,3.7/1.1,8.3/1.56}{
+\draw[accent] (\p,0) circle (\r);
+\draw[accent!65] (\p,0) ellipse ({\r*.38} and \r);
+\draw[muted,dashed] (\p,0) ellipse ({\r} and {\r*.28});
+\fill[ink] (\p,0) circle (1.6pt);
+\draw[->,rust] (\p,0)--++(\r,0);}
+\draw[->] (-1,-2)--(10,-2) node[midway,below]{proper distance $s$};}
+{The area radius controls the size of each sphere. Its derivative and the tangential curvature together control the mass.}
+
+Consider the spherical Hawking mass
+\[
+ M=\tfrac r2(1-v^2+w^2).
+\]
+The horizon equation gives $M(0)=r_0/2=\sqrt{4\pi r_0^2/(16\pi)}$. To compare that number to the mass at infinity it suffices to prove $M'\ge0$.
+
+\boxx{\textbf{The test.} Can the radial eigenvalue $a$ ruin monotonicity? It enters both the energy density and the momentum, yet is absent from $M$.}
+\nextpageexp{A cancellation from the constraints}
+Use $\mu=(R_g+(\operatorname{tr}k)^2-|k|^2)/2$ and $J=\operatorname{div}(k-(\operatorname{tr}k)g)$, writing $J$ also for its radial component. The warped metric has two radial sectional curvatures $-r''/r$ and tangential curvature $(1-v^2)/r^2$. Thus
+\[
+ r^2\mu=1-v^2-2rr''+r^2(2ab+b^2).
+\]
+The tensor in the divergence has radial eigenvalue $-2b$ and angular eigenvalues $-a-b$. Its radial divergence is the derivative of the radial entry plus twice $v/r$ times the difference of the entries. Hence
+\[
+ J=-2b'+2(v/r)(a-b).
+\]
+Differentiating $2M=r-rv^2+r^3b^2$ gives
+\[
+ 2M'=v(1-v^2-2rr''+3r^2b^2)+2r^3bb'
+       =r^2(v\mu-wJ).
+\]
+The $2vab$ and $-2vab$ terms have canceled. The dominant energy condition $\mu\ge |J|$ now implies
+\[
+ v\mu-wJ\ge(v-|w|)\mu\ge0.
+\]
+
+\boxx{\textbf{A local check.} Take $v=5/4$, $w=3/4$, $\mu=2$. Even the worst allowed current gives $v\mu-wJ=1$. At $|w|>v$, the same argument loses its sign.}
+The lab varies the inequality at a single sphere. Local choices of the four numbers alone need not extend to a global solution of the constraints.
+\nextpageexp{Connect the two ends}
+Assume a smooth one-ended spherical exterior with an asymptotically flat end in the area coordinate. Require $v\to1$, a finite ADM limit and $r^3b^2\to0$, as under the usual differentiated falloff with rate above $1/2$. Symmetry makes the ADM momentum zero.
+
+In asymptotic Cartesian coordinates $g_{ij}=\delta_{ij}+f(r)n_i n_j$, where $n=x/r$ and $f=v^{-2}-1$. In the ADM flux the radial derivative terms cancel, leaving $2f/r$ after contraction with $n$. Thus
+\[
+ E=\lim_{r\to\infty}rf/2=\lim_{s\to\infty}M(s).
+\]
+Indeed $1-v^2=v^2f$. By monotonicity $E\ge r_0/2>0$, so $m_{\rm ADM}=E$.
+
+Every smooth oriented enclosing surface homologous to the horizon projects with total degree one to the unit sphere. Since $r\ge r_0$, the pulled-back unit area form has norm at most $r_0^{-2}$. Its integral is $4\pi$, so every such area is at least $4\pi r_0^2$. The horizon attains it, or exterior spheres approach it.
+
+\boxx{This proves the numerical inequality in this spherical class. A time-symmetric Schwarzschild exterior has $b=a=0$ and $v^2=1-2m/r$, so $M=m$ throughout.}
+
+Equality in the strictly untrapped region forces $\mu=J=0$. Establishing general rigidity, treating nonspherical data and removing the untrapped condition require further arguments. The manuscripts linked on MathDB address broader hypotheses.
+
+\credits{Mass}{E. Malec and N. \'O Murchadha, \href{https://doi.org/10.1103/PhysRevD.49.6931}{\emph{Trapped surfaces and the Penrose inequality in spherically symmetric geometries}} (1994).}

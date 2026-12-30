@@ -1,0 +1,51 @@
+\input{../Theme.tex}
+\heading{A point opens into a line}{Bombieri--Lang}{JSP-001029}{https://mathdb.com/p/rd0a63742148}{395886}
+Suppose a smooth projective surface has only finitely many rational points. Replace one of them by the collection of directions through it. The new surface has infinitely many rational points. Does this disturb the prediction of Bombieri--Lang?
+
+Let $C$ be a smooth projective geometrically connected curve of genus $g\ge2$ over a number field $K$, with a point $P\in C(K)$. A concrete choice over $\Q$ is the smooth Fermat quartic $x^4+y^4=z^4$ with $P=[1:0:1]$. Its partial derivatives never vanish together in projective space, and its genus is $(4-1)(4-2)/2=3$.
+
+\fig{
+\draw[fill=accent!6,draw=accent] (0,0) rectangle (3.6,3);
+\foreach \x in {.7,1.8,2.9}{\foreach \y in {.5,1.5,2.5}{\fill[accent] (\x,\y) circle (2.1pt);\fill[accent] (\x+7,\y) circle (2.1pt);}}
+
+\draw[<-,thick] (4.12,1.5)--(6.35,1.5) node[midway,above] {$\pi$};
+\fill[rust] (1.8,1.5) circle (3.8pt);
+\draw[rust,line width=2pt] (8.8,.72)--(8.8,2.28) node[above] {$E$};
+\foreach \i in {1,...,9}{\fill[ink] (8.8,.6+.18*\i) circle (1.25pt);}
+\node at (1.8,-.4){$C\times C$};\node at (8.8,-.4){blow-up};}
+{Schematic grid for three rational points on a curve. The map collapses the entire exceptional line to one point.}
+
+Take $Y=C\times C$ and let $\pi:X\to Y$ be its blow-up at $(P,P)$. Faltings's theorem makes $C(K)$ finite. Write $r=|C(K)|$. Then $Y(K)$ has $r^2$ points.
+
+\boxx{\textbf{The puzzle.} On the new surface, what polynomial conditions could possibly capture infinitely many points and still leave an open region empty of rational points?}
+\nextpageexp{Calculate the entire closure}
+In local parameters $u,v$ near the center the blow-up adds a direction $[s:t]$ subject to $ut=vs$. Away from $(0,0)$ this forces $[s:t]=[u:v]$. At the origin every direction works. On $s\ne0$ the coordinates are $u,t/s$ with $v=u(t/s)$. The other chart is symmetric, so $X$ is smooth at the exceptional line too.
+
+The fiber $E$ is $\PP^1_K$. Rational slopes together with the vertical direction provide infinitely many $K$-points. A proper closed subset of a projective line is finite, so these points are Zariski dense in $E$. Outside $E$ the morphism is an isomorphism. Consequently
+\[
+ \overline{X(K)}^{\,\rm Zar}
+ =E\ \cup\!\!\!\bigcup_{Q\in Y(K)\setminus\{(P,P)\}}\!\!\!\{\pi^{-1}(Q)\},
+\]
+where the braces denote the unique lifted point. This is a closed curve together with $r^2-1$ isolated points, a proper subset of a surface.
+
+\sub{Does general type survive?}
+For $m\ge2$, Riemann--Roch and Serre duality give
+\[
+ h^0(C,mK_C)=(2m-1)(g-1).
+\]
+Products of sections from the two factors therefore give at least $(2m-1)^2(g-1)^2$ independent sections on $Y$ of $mK_Y$. Pullback along $\pi$ preserves independence since it is an isomorphism on a dense open. It creates no pole. In the chart $v=uw$ one has $du\wedge dv=u\,du\wedge dw$.
+
+Quadratic growth proves general type for $X$. The infinitely many directions have changed the point count without changing that growth condition.
+\nextpageexp{One line, many fields}
+For every finite extension $L/K$ the same construction works. The line $E$ stays put, while the finite grid $C(L)^2$ can grow. In fact
+\[
+ \#(X\setminus E)(L)=|C(L)|^2-1.
+\]
+This argument proves something stronger than the requested non-density for this family. The same geometric exception works for every such field if finitely many points outside it are allowed.
+
+\boxx{\textbf{Lab.} Set a hypothetical grid size $r$ and vary the slope cutoff $H$. Every primitive direction $[s:t]$ with $\max(|s|,|t|)\le H$ is counted once. Watch the number of displayed points climb while the dimension of their limiting exceptional locus stays one.}
+
+\sub{Avoid the wrong inference}
+For any one finite display, even the points on the line have zero-dimensional closure. The line enters the calculation because the argument gives \emph{all} rational slopes. Similarly, a finite list of exceptional points on one variety cannot decide the general conjecture. The proposed general proofs discussed on MathDB face varieties with no given product projection. Our use of Faltings on each factor is exactly where that additional geometry matters.
+
+\credits{Blowup}{G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern} (1983). \href{https://stacks.math.columbia.edu/tag/01OF}{Stacks Project, Blowing up}. Compare the surface examples in the MathDB discussion.}

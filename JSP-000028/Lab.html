@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every fifth input</title>
+<style>*{box-sizing:border-box}body{background:#f7f6ef;color:#162e43;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{margin:auto;max-width:800px;padding:clamp(18px,5vw,56px)}h1{font:normal clamp(2.3rem,5vw,3.7rem)/1.04 Georgia,serif;margin:24px 0}header{font-size:13px;letter-spacing:.09em;color:#00655f;border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+label{display:block;color:#08564f;font-weight:600;margin-top:22px}output{float:right;color:#974320;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00655f}
+section{border-left:4px solid #00746a;background:#e4efeb;padding:18px 20px;margin:28px 0 15px;overflow-wrap:anywhere}h2{font-size:22px;margin:0 0 6px}section p{margin:0}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th{background:#19374a;color:white}td,th{padding:9px 12px;white-space:nowrap}tr:nth-child(even){background:#e8edea}div{overflow:auto}footer{font-size:13px;margin-top:30px;color:#40576a}a{color:#00655f}</style>
+<main><header>JSP-000028 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</header><h1>Every fifth input</h1><p>Count actual prime values of n² + 1 for positive n up to the cutoff. The last column is a conditional limiting share, never a prediction of exact counts.</p><label>Cutoff X <output>250</output><input type="range" min="10" max="1600" value="250"></label><label>Modulus index · 2, 3, 5, 13 <output>3</output><input type="range" min="1" max="4" value="3"></label>
+<section aria-live="polite"><h2 id="result"></h2><p id="note"></p></section><div><table id="readings"></table></div>
+<footer><a href="Essay.pdf">Read the argument</a> &nbsp; · &nbsp; <a href="https://mathdb.com/p/ua0992089e9c">MathDB problem</a><p>Yuqi Meng directed publication. ChatGPT generated the experiment. Version 1.0.0 · Exposition only.</p></footer></main>
+<script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+const fmt=x=>Number(x.toPrecision(8)).toString()
+function gcd(x,y){while(y)[x,y]=[y,x%y];return x}
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true}
+
+function run(a,b){
+const p=[2,3,5,13][b-1],counts=Array(p).fill(0),blocked=counts.map((_,r)=>(r*r+1)%p===0)
+for(let n=1;n<=a;n++)if(prime(n*n+1))counts[n%p]++
+const total=counts.reduce((s,c)=>s+c,0),k=blocked.filter(v=>!v).length
+return [total+' prime values · modulus '+p,k+' allowed classes. A prime equal to the modulus can occur even in a blocked class.',['Residue','Count','Actual share','Predicted limit'],counts.map((c,i)=>[i,c,fmt(c/total),blocked[i]?'0':'1/'+k]),counts]
+}
+</script>
+<script>
+const controls=[...document.querySelectorAll('input')],outputs=[...document.querySelectorAll('output')],get=id=>document.getElementById(id)
+function refresh(){
+const [title,explain,headers,rows]=run(+controls[0].value,controls[1]?+controls[1].value:0)
+outputs.forEach((e,i)=>e.value=controls[i].value)
+get('result').textContent=title;get('note').textContent=explain
+get('readings').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+controls.forEach(c=>c.oninput=refresh);refresh()
+</script></html>

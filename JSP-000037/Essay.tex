@@ -1,0 +1,55 @@
+\input{../Theme.tex}
+\heading{The quadratic exit}{Plane Jacobian conjecture}{JSP-000037}{https://mathdb.com/p/l6f01d8a0ee4}{315779}
+Knowing a polynomial map preserves area up to a constant is local information. Recovering a polynomial inverse is global. Here is one class in which a short calculation crosses that gap.
+
+Let $K$ be any characteristic-zero field. Suppose $F=(p,q)$ on $K^2$ satisfies $p_xq_y-p_yq_x=c\in K^\times$. We prove that $F$ has a polynomial inverse when either coordinate has total degree at most two. Exchange outputs to make it $p$.
+
+\fig{
+\begin{scope}[scale=.77]
+\foreach \x in {-2,-1,0,1,2}{\draw[muted!45] (\x,-2)--(\x,2);\draw[muted!45] (8+\x,-2+.25*\x*\x)--(8+\x,2+.25*\x*\x);}
+\foreach \j in {-2,-1,0,1,2}{\draw[accent] (-2,\j)--(2,\j);\draw[accent,domain=-2:2,samples=28] plot ({8+\x},{\j+.25*\x*\x});}
+\draw[->,rust] (2.6,0)--(5.4,0) node[midway,above] {$S$};
+\node at (0,-2.75){$(x,y)$};\node at (8,-2.75){$(x,y+x^2/4)$};
+\end{scope}
+}{A shear bends a family of lines. Its inverse subtracts precisely the same height at each horizontal position.}
+
+\sub{First remove the impossible case}
+The gradient of $p$ cannot vanish anywhere, or the Jacobian would have a zero row. For quadratic $p$, write $\nabla p=H(x,y)^{\mathsf T}+\ell$ with $H$ constant symmetric. If $H$ were invertible, solving the two linear equations would give a critical point over $K$ itself.
+
+\boxx{A genuine quadratic therefore has Hessian of rank one. This is the step that uses the low degree. An affine gradient is unusually easy to control.}
+\nextpageexp{Straighten the first coordinate}
+A nonzero quadratic form over an infinite field takes a nonzero value somewhere. Choose that vector and a nonzero vector of the radical as a basis. Since the symmetric matrix has rank one and 2 is invertible, the new quadratic part is $A x^2$ with $A\ne0$. Thus, in affine coordinates,
+\[
+ p=A x^2+B x+C y+D.
+\]
+If $C=0$, the gradient vanishes along $x=-B/(2A)$, impossible. Take $u=x$ and $v=p$. The inverse change is
+\[
+ x=u,\qquad y=(v-Au^2-Bu-D)/C.
+\]
+In the linear case $p$ is nonconstant, so choose any complementary linear coordinate $u$ and again put $v=p$.
+
+\sub{Only one derivative remains}
+In both cases the change and its inverse have nonzero constant Jacobians. By the chain rule the transformed map is $(v,Q(u,v))$ with $-Q_u$ a nonzero constant. Comparing coefficients in characteristic zero forces
+\[
+ Q(u,v)=\lambda u+H(v),\qquad\lambda\ne0.
+\]
+Given outputs $(s,t)$, take $v=s$, $u=(t-H(s))/\lambda$ and undo the coordinate change. All steps are polynomial. Reversing them verifies both compositions.
+
+\boxx{\textbf{Test case.} Take $p=y+x^2$ and $q=3x+p^3$. The determinant is $-3$. From $(s,t)$ first recover $x=(t-s^3)/3$, then $y=s-x^2$. Notice that the other output can have high degree.}
+\nextpageexp{A dimension check}
+The MathDB target asks about the plane. The prize catalog also discusses higher dimensions. To see why the distinction matters, consider the following reported three-dimensional example of L. Alp\"oge. Set $h=1+xy$ and $b=4+3xy$. Its outputs are
+\[
+ h^3 z+y^2hb,\qquad y+3xh^2z+3xy^2b,\qquad 2x-3x^2y-x^3z.
+\]
+Expanding the determinant gives $-2$. The companion symbolic script performs that exact check. The inputs
+\[
+ (0,0,-1/4),\quad (1,-3/2,13/2),\quad (-1,3/2,13/2)
+\]
+all map to $(-1/4,0,0)$. Even a set-theoretic left inverse is impossible. Adding unchanged coordinates preserves the collision and determinant. Deleting a coordinate has no comparable justification.
+
+\sub{Reading a formal statement}
+Check whether a target quantifies over all dimensions, one fixed dimension, or specifically two. A refutation of a universal assertion may use just one dimension. The plane question survives this example. Our positive result only controls a degree-restricted part of that question.
+
+\boxx{\textbf{Lab.} Run the plane inverse with several inputs. Then compare the three named points upstairs. The same local determinant test accompanies radically different global behavior.}
+
+\credits{Plane}{O.-H. Keller, \emph{Ganze Cremona-Transformationen} (1939). L. Alp\"oge's example as recorded by Z. Xing on MathDB and in \href{https://isa-afp.org/entries/Jacobian_Counterexample.html}{Archive of Formal Proofs}.}
