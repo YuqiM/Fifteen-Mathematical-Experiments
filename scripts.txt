@@ -1,0 +1,104 @@
+Finite lists | How much can a complete list at each level tell us about the whole group?
+Double the grid | Put fractions on a circle modulo one. Each new level adds points of larger order.
+One prime | The dyadic tower never ends. Yet only four of its elements are killed by twelve.
+Many primes | One cyclic summand for each prime gives another infinite group. Now every tower has depth one.
+A uniform test | Bound all orders by B and the least common multiple of one through B kills every element.
+The missing bound | For the Tate–Shafarevich group, finite layers are known. Controlling all orders at once is the challenge.
+--
+Two circles | Look for roots of unity x and y with x plus y equal to the square root of two.
+A second constraint | The point x must be a unit distance from both zero and the target.
+Two answers | The intersections have angles plus and minus forty-five degrees. Both are eighth roots of unity.
+A free coordinate | Add a third coordinate z. Every root of unity there gives another atypical point.
+Which are maximal? | Laurent monomials force x and y to be constant on any special subtorus translate inside the surface.
+Count the curves | Infinitely many torsion points lie on exactly two maximal atypical curves in this example.
+--
+The missing chart | On the curve y squared equals x to the eighth plus one, which points are rational?
+A tempting list | At x equal to zero there are two answers. A finite search cannot rule out other rational inputs.
+Clear denominators | A nonzero input would give two positive fourth powers whose sum is a square.
+A descent | Two primitive right triangles turn any solution into a smaller one. A smallest solution is impossible.
+Change coordinates | At infinity use u equal to one over x, and divide y by the fourth power of x.
+Four records | Two signs at each chart origin give four rational points. The descent certifies this one curve.
+--
+A finite grid | Take the product of a curve of genus at least two with itself, over a number field.
+Finitely many points | By Faltings, there are only finitely many rational points on the curve. Pair them in a grid.
+Select a point | At one rational point, remember every possible direction through the point.
+A line appears | This blow-up replaces the point by a projective line. Every rational slope gives a rational point.
+Count off the line | With r points on the original curve, exactly r squared minus one lifted grid points remain outside.
+A proper closure | The surface stays of general type. Its infinitely many rational points still miss an entire open region.
+--
+Two scales | Apply the diagonal matrix with entries two and three, again and again.
+Watch monomials | Each monomial grows with its own base. Unique factorization keeps the bases distinct.
+A density test | A Vandermonde determinant rules out any nonzero Laurent polynomial vanishing on all the powers.
+Add a swap | Exchanging coordinates creates another component. It exchanges the colored slots.
+Restrict the group | A finite-index subgroup can lose components. The connected part through the identity stays the same.
+Mumford–Tate | This explains the connected group in the conjecture. Comparing it with the Mumford–Tate group is a further step.
+--
+A moving graph | Raise three projective coordinates to degree d. Multiply the middle output by i.
+Change the coefficient | Conjugation replaces i by minus i. The point over one, one, one moves.
+Test the source | Two source hyperplanes meet in a point. This measurement is one.
+Test both factors | One source and one target hyperplane give d. Two target hyperplanes give d squared.
+Read in reverse | The top monomial pairs complementary powers. The class coefficients are d squared, d, one.
+An absolute class | Hyperplane classes travel through both comparison maps. The graph moves while these coefficients stay fixed.
+--
+Two resolutions | A nonzero matrix of rank one remembers a column line and a row line.
+The zero matrix | At zero either choice gives a projective line. Both resolutions contract a curve.
+Mark a plane | Mark matrices with second column zero. Follow the same plane through both resolutions.
+Column side | Its transform contains the exceptional line. The divisor degree along that line is minus one.
+Row side | Now it meets the line once. The degree is plus one. The canonical degree is zero on both sides.
+A directed step | A positive boundary coefficient selects one flip direction. This alone cannot control every sequence.
+--
+A round horizon | Begin on a sphere of radius r. At the horizon the spherical mass equals half the radius.
+Two readings | Let v be the rate of change of radius, and w the radius times tangential curvature.
+A cancellation | In the mass derivative, the radial curvature terms from energy and momentum cancel.
+Worst current | The dominant energy condition bounds the current magnitude by the energy density.
+Keep the sign | When v exceeds the absolute value of w, even the least favorable allowed current gives a nonnegative derivative.
+Compare the ends | The mass cannot decrease toward infinity. The essay proves the bound with these extra spherical assumptions.
+--
+A local reading | A constant nonzero plane Jacobian rules out a critical point of the first coordinate.
+A quadratic test | A quadratic with invertible Hessian would have such a point. Its genuine quadratic part must have rank one.
+Choose coordinates | After a basis change, the quadratic uses only x squared. The linear y coefficient cannot vanish.
+Straighten the shear | Take the first output as the new vertical coordinate. The inverse subtracts the bending term.
+One derivative | Constant determinant now forces the second output to be linear in the horizontal variable with constant nonzero slope.
+Mind the dimension | This proves a restricted plane case. A collision for a different map in three variables cannot decide the plane question.
+--
+Two rows gone | Six orthogonal rows of eight signs survive. Can two more be recovered without guessing?
+Subtract the Gram matrix | Subtract column dot products from eight times the identity. Each diagonal entry is two.
+Two axes | The residual is a rank-two Gram matrix. Its even entries must be zero, two or minus two.
+Pick an arrow | Let the first missing column be plus, plus. A negative dot product reverses that arrow.
+Find a perpendicular | A zero picks out the other axis. One more row of correlations fixes all remaining signs.
+A perfect check | Stack the two recovered rows below the survivors. The proof works whenever the starting rectangle exists.
+--
+Four roots | The roots of x to the fourth minus two form a square. Which permutations come from field automorphisms?
+A real generator | The positive fourth root gives a degree-four field containing only real numbers.
+Double the degree | Adjoin i to get the splitting field. All eight rotations and reflections occur.
+A different quartic | Take the four nontrivial fifth roots of unity instead. One primitive root already generates the splitting field.
+Cycle the labels | Doubling the exponents modulo five visits one, two, four, three and returns to one.
+Two groups | Four roots can realize a dihedral group of order eight or a cyclic group of order four. The relations decide.
+--
+Two stubborn clocks | Neither of these quadratic irrational readings is unusually well approximated on its own.
+A shared relation | Five times the second equals three times the first plus one. One good approximation can drive both clocks.
+A Pell step | Multiply by one plus the square root of two. The integer norm switches between plus and minus one.
+Scale together | Use five times the new denominator. The two errors are bounded by five and three times the same small quantity.
+A stable measurement | Take a reciprocal instead of subtracting nearly equal readings. The scaled product approaches 375 over 8.
+Scope | These clocks synchronize because of an integer relation. The general Littlewood problem allows independent inputs.
+--
+A narrowing ring | Draw every root of x to the power d minus two. Each has the same distance from the origin.
+More roots | Increase the degree. The largest radius gets closer and closer to one.
+The wrong gauge | Mahler measure multiplies all outside radii. The increasing number of roots offsets the shrinking distance.
+Logarithmic cost | Each root contributes log two divided by d. The total stays at log two.
+A substitution | Replacing x by its kth power splits each root into k contributions with the same combined cost.
+The gap question | The measure stays two in this family. Lehmer asks for a uniform gap above one across all degrees.
+--
+Five trays | Sort prime values of n squared plus one by the input modulo five.
+Two blocked classes | Inputs congruent to two or three give multiples of five. Only n equal to two gives five itself.
+Focus on zero | Keep only multiples of five as inputs. Every other prime sees a permutation of its residues.
+The local change | At five, two forbidden residues become none. The predicted constant grows by a factor of five thirds.
+Count the inputs | Only a fifth of the input interval remains. Multiply that share by five thirds.
+A conditional answer | Bateman–Horn predicts one third in each allowed tray. The residue arithmetic alone cannot prove the limiting shares.
+--
+Two classes | Count primes up to one hundred in two reduced classes modulo sixty-three.
+Class one | The candidates are one and sixty-four. Neither is prime.
+Class two | Two is prime. Sixty-five is composite. The two counts differ by one.
+A common reference | Whatever average you choose, at least one of those counts is off by one half or more.
+A whole block | The argument works for every odd modulus above half the cutoff and no larger than the cutoff.
+The endpoint fails | The summed error grows at least linearly at exponent one. Every smaller fixed exponent eventually misses this block.
